@@ -52,18 +52,52 @@
 - input_price_per_million_tokens `DECIMAL(10,4)` `NOT NULL` 
 - output_price_per_million_tokens `DECIMAL(10,4)` `NOT NULL` 
 - benchmark_score `DECIMAL()`
-- status `VARCHAR(10)` `NOT NULL`, `DEFAULT ACTIVE`
+- status `VARCHAR(10)` `NOT NULL` `DEFAULT ACTIVE`
 
 ## 6. prompt_category
-- prompt_id `INT`, `PRIMARY KEY`
-
+- prompt_category_id `INT` `PRIMARY KEY`
+- name `VARCHAR(100)` `NOT NULL` `UNIQUE`
+- description `VARCHAR(255)`
+- complexity `VARCHAR(10)` `NOT NULL`
+- is_active `BOOLEAN` `NOT NULL` `DEFAULT TRUE`
+- since `DATE`, `NOT NULL`
 
 ## 7. saved_prompt
-
+- saved_prompt_id `INT` `PRIMARY KEY`
+- human_id `INT`, `FOREIGN KEY` `NOT NULL`
+- prompt_category_id `INT` `FOREIGN KEY`
+- title `VARCHAR(100)` `NOT NULL`
+- prompt_string `TEXT` `NOT NULL`
+- is_favourite `BOOLEAN` `DEFAULT TRUE`
+- since `TIMESTAMP` `NOT NULL`
+- last_updated `TIMESTAMP` `NOT NULL`
 
 ## 8. chat
+- chat_id `INT` `PRIMARY KEY`
+- human_id `INT`, `FOREIGN KEY` `NOT NULL`
+- title `VARCHAR(100)`
+- started_at `TIMESTAMP` `NOT NULL`
+- last_updated `TIMESTAMP` `NOT NULL`
+- is_favourite `BOOLEAN` `NOT NULL` `DEFAULT FALSE`
+- is_archived `BOOLEAN` `NOT NULL` `DEFAULT FALSE`
 
 ## 9. message
+- message_id `INT` `PRIMARY KEY`
+- chat_id `INT`, `FOREIGN KEY` `NOT NULL`
+- model_id `INT`, `FOREIGN KEY` `NOT NULL`
+- prompt_category_id `INT` `FOREIGN KEY` `NOT NULL`
+- saved_prompt_id `INT` `FOREIGN KEY`
+- message `TEXT` `NOT NULL`
+- effort_used `VARCHAR(10)` `NOT NULL`
+- tokens_sent `INT` `NOT NULL`
+- sent_at `TIMESTAMP` `NOT NULL`
 
 ## 10. response
-
+- response_id `INT``PRIMARY KEY`
+- message_id `INT` `FOREIGN KEY` `NOT NULL`
+- response `TEXT` `NOT NULL`
+- tokens_received `INT` `NOT NULL`
+- response_time_ms `INT` `NOT NULL`
+- cost `DECIMAL(10,6)` `NOT NULL`
+- quality_score `DECIMAL(5,2)`
+- received_at `TIMESTAMP` `NOT NULL`
