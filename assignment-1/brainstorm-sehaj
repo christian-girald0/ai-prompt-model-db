@@ -1,10 +1,11 @@
 # Brainstorm: Sehaj
 
-## 1. EntityName
-- attribute_one
-- attribute_two
-- attribute_three
-- Why we need it: one short sentence
+## 1. User 
+- User_id
+- First_name
+- Last_name
+- Email
+- Why we need it: Stores everyones names and information for those who use Ai promts.
 
 ## 2. EntityName
 - attribute_one
