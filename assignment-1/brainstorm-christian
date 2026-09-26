@@ -8,12 +8,12 @@
 - email `VARCHAR(100)`, `NOT NULL`, `UNIQUE`
 - phone `VARCHAR(25)`
 - password_hash `VARCHAR(255)`, `NOT NULL`
-- created_at `TIMESTAMP`, `NOT NULL`
-- terms_accepted `TIMESTAMP`, `NOT NULL`
+- human_since `TIMESTAMP`, `NOT NULL`
+- terms_accepted_at `TIMESTAMP`, `NOT NULL`
 - last_updated `TIMESTAMP`, `NOT NULL`
 
 ## 2. payment_method
-- payment_method_id `INT` `PRIMARY KEY`
+- payment_method_id `INT`, `PRIMARY KEY`
 - human_id `INT`, `FOREIGN KEY`, `NOT NULL`
 - payment_type `VARCHAR(10)`, `NOT NULL`, #payment_type can only be VISA, AMEX or MC
 - last_four_digits `VARCHAR(4)`, `NOT NULL`
@@ -40,4 +40,30 @@
 - terms_url `VARCHAR(255)`, `NOT NULL`
 - provider_since `DATE`, `NOT NULL`
 - status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`, #status can only be ACTIVE or INACTIVE
+
+## 5. model
+- model_id `INT`, `PRIMARY KEY`
+- provider_id `INT` `FOREIGN KEY` `NOT NULL`
+- name `VARCHAR(100)` 
+- version `VARCHAR(10)`
+- context_window `INT` `NOT NULL`
+- effort_level `VARCHAR(10)` #multivalued?  
+- released_on `DATE`, `NOT NULL`
+- input_price_per_million_tokens `DECIMAL(10,4)` `NOT NULL` 
+- output_price_per_million_tokens `DECIMAL(10,4)` `NOT NULL` 
+- benchmark_score `DECIMAL()`
+- status `VARCHAR(10)` `NOT NULL`, `DEFAULT ACTIVE`
+
+## 6. prompt_category
+- prompt_id `INT`, `PRIMARY KEY`
+
+
+## 7. saved_prompt
+
+
+## 8. chat
+
+## 9. message
+
+## 10. response
 
