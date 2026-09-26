@@ -1,18 +1,43 @@
 # Brainstorm: Christian
 
 ## 1. human
-- human_id `int` and `PK`
+- human_id `INT`, `PRIMARY KEY`
 - first_name `VARCHAR(50)`, `NOT NULL`
 - last_name `VARCHAR(50)`, `NOT NULL`
-- preferred_name `VARCHAR(50)
+- preferred_name `VARCHAR(50)`
 - email `VARCHAR(100)`, `NOT NULL`, `UNIQUE`
-- phone `VARCHAR(10)`
+- phone `VARCHAR(25)`
 - password_hash `VARCHAR(255)`, `NOT NULL`
 - created_at `TIMESTAMP`, `NOT NULL`
+- terms_accepted `TIMESTAMP`, `NOT NULL`
 - last_updated `TIMESTAMP`, `NOT NULL`
 
-## 2. EntityName
-- attribute_one
-- attribute_two
-- attribute_three
-- Why we need it: one short sentence
+## 2. payment_method
+- payment_method_id `INT` `PRIMARY KEY`
+- human_id `INT`, `FOREIGN KEY`, `NOT NULL`
+- payment_type `VARCHAR(10)`, `NOT NULL`, #payment_type can only be VISA, AMEX or MC
+- last_four_digits `VARCHAR(4)`, `NOT NULL`
+- billing_address `VARCHAR(255)`, `NOT NULL`
+- expiry_date `DATE`, `NOT NULL`
+- is_default `BOOLEAN`, `NOT NULL`, `DEFAULT FALSE`
+
+## 3. payment
+- payment_id `INT`, `PRIMARY KEY`
+- payment_method_id `INT`, `FOREIGN KEY`, `NOT NULL`
+- amount `DECIMAL(10,2)`, `NOT NULL`, #amount has to be >0
+- iso_payment_currency `VARCHAR(3)`, `NOT NULL`
+- payment_date `TIMESTAMP`, `NOT NULL`
+- status `VARCHAR(10)`, `NOT NULL`, #status can only be PENDING, PAID, FAILED
+- transaction_reference `VARCHAR(50)`, `NOT NULL`, `UNIQUE`
+
+## 4. provider
+- provider_id `INT`, `PRIMARY KEY`
+- name `VARCHAR(100)`, `NOT NULL`, `UNIQUE`
+- email `VARCHAR(100)`, `NOT NULL`
+- phone `VARCHAR(25)`
+- address `VARCHAR(255)`
+- website `VARCHAR(255)`, `NOT NULL`
+- terms_url `VARCHAR(255)`, `NOT NULL`
+- provider_since `DATE`, `NOT NULL`
+- status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`, #status can only be ACTIVE or INACTIVE
+
