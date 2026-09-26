@@ -7,8 +7,21 @@
 - Email
 - Why we need it: Stores everyones names and information for those who use Ai promts.
 
-## 2. EntityName
-- attribute_one
-- attribute_two
-- attribute_three
-- Why we need it: one short sentence
+## 2. Prompt 
+- prompt_id `INT`, `PRIMARY KEY`
+- human_id `INT`, `FOREIGN KEY`, `NOT NULL`
+- category_id `INT`, `FOREIGN KEY`
+- title `VARCHAR(100)`, `NOT NULL`
+- prompt_text `TEXT`, `NOT NULL`
+- created_at `TIMESTAMP`, `NOT NULL`
+- last_updated `TIMESTAMP`, `NOT NULL`
+- status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`, #status can only be ACTIVE, ARCHIVED or DELETED
+
+## 3. Prompt_version 
+- prompt_id `INT`, `FOREIGN KEY`, `NOT NULL`
+- version_number `INT`, `NOT NULL`, #version_number has to be >0
+- prompt_text `TEXT`, `NOT NULL`
+- change_note `VARCHAR(255)`
+- created_at `TIMESTAMP`, `NOT NULL`
+- created_by `INT`, `FOREIGN KEY`, `NOT NULL`
+- `PRIMARY KEY (prompt_id, version_number)`
