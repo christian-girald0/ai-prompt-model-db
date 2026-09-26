@@ -1,14 +1,54 @@
 # Brainstorm: Sehaj
 
-## 1. User 
-- User_id
-- First_name
-- Last_name
-- Email
-- Why we need it: Stores everyones names and information for those who use Ai promts.
+## 1. user
+- user_id `INT`, `PRIMARY KEY`
+- first_name `VARCHAR(50)`, `NOT NULL`
+- last_name `VARCHAR(50)`, `NOT NULL`
+- preferred_name `VARCHAR(50)`
+- email `VARCHAR(100)`, `NOT NULL`, `UNIQUE`
+- phone `VARCHAR(25)`
+- password_hash `VARCHAR(255)`, `NOT NULL`
+- created_at `TIMESTAMP`, `NOT NULL`
+- last_updated `TIMESTAMP`, `NOT NULL`
+- status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`, #status can only be ACTIVE or INACTIVE
+- Why we need it: Stores account and contact information for people who use the AI prompt and model management system.
 
-## 2. EntityName
-- attribute_one
-- attribute_two
-- attribute_three
-- Why we need it: one short sentence
+## 2. Prompt 
+- prompt_id `INT`, `PRIMARY KEY`
+- human_id `INT`, `FOREIGN KEY`, `NOT NULL`
+- category_id `INT`, `FOREIGN KEY`
+- title `VARCHAR(100)`, `NOT NULL`
+- prompt_text `TEXT`, `NOT NULL`
+- created_at `TIMESTAMP`, `NOT NULL`
+- last_updated `TIMESTAMP`, `NOT NULL`
+- status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`, #status can only be ACTIVE, ARCHIVED or DELETED
+
+## 3. Prompt_version 
+- prompt_id `INT`, `FOREIGN KEY`, `NOT NULL`
+- version_number `INT`, `NOT NULL`, #version_number has to be >0
+- prompt_text `TEXT`, `NOT NULL`
+- change_note `VARCHAR(255)`
+- created_at `TIMESTAMP`, `NOT NULL`
+- created_by `INT`, `FOREIGN KEY`, `NOT NULL`
+- `PRIMARY KEY (prompt_id, version_number)`
+
+## message
+- message_id `INT`, `PRIMARY KEY`
+- conversation_id `INT`, `FOREIGN KEY`, `NOT NULL`
+- model_id `INT`, `FOREIGN KEY`
+- sender_type `VARCHAR(10)`, `NOT NULL`, #sender_type can only be HUMAN or AI
+- message_text `TEXT`, `NOT NULL`
+- sequence_number `INT`, `NOT NULL`, #sequence_number has to be >0
+- sent_at `TIMESTAMP`, `NOT NULL`
+- status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`, #status can only be ACTIVE or DELETED
+
+## ai_model
+- model_id `INT`, `PRIMARY KEY`
+- provider_id `INT`, `FOREIGN KEY`, `NOT NULL`
+- model_name `VARCHAR(100)`, `NOT NULL`
+- model_version `VARCHAR(50)`, `NOT NULL`
+- release_date `DATE`
+- context_limit `INT`, `NOT NULL`, #context_limit has to be >0
+- input_cost `DECIMAL(10,6)`, `NOT NULL`, #input_cost cannot be negative
+- output_cost `DECIMAL(10,6)`, `NOT NULL`, #output_cost cannot be negative
+- status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`, #status can only be ACTIVE or INACTIVE
