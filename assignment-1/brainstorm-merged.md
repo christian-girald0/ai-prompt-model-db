@@ -111,3 +111,7 @@
 - response_time_ms `INT`, `NOT NULL`
 - cost `DECIMAL(10,6)`, `NOT NULL`
 - received_at `TIMESTAMP`, `NOT NULL`
+
+Business Rules : 
+1. A "Human" can create zero or many prompts, but each one must only be created by one human.
+2. 
