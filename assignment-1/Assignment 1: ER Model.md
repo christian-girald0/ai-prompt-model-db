@@ -202,3 +202,10 @@ To accomplish this, we have define the following entities and attributes for our
 # Multivalued Attribute
 
 
+---
+
+
+# Entity-Relationship diagram
+
+![Entity-Relationship diagram](ai-prompt-model-db/assignment-1/er-diagram.drawio.svg)
+
