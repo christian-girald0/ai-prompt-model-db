@@ -66,7 +66,6 @@
 - human_id `INT`, `FOREIGN KEY`, `NOT NULL`
 - category_id `INT`, `FOREIGN KEY`
 - title `VARCHAR(100)`, `NOT NULL`
-- prompt_text `TEXT`, `NOT NULL` 
 - created_at `TIMESTAMP`, `NOT NULL` 
 - last_updated `TIMESTAMP`, `NOT NULL`
 - status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`, #status can only be ACTIVE, ARCHIVED or DELETED
@@ -78,7 +77,6 @@
 - prompt_text `TEXT`, `NOT NULL`
 - change_note `VARCHAR(255)`
 - created_at `TIMESTAMP`, `NOT NULL`
-- created_by `INT`, `FOREIGN KEY`, `NOT NULL`
 - `PRIMARY KEY (prompt_id, version_number)`
 
 ## 9. conversation
@@ -93,7 +91,6 @@
 ## 10. message
 - message_id `INT`, `PRIMARY KEY`
 - conversation_id `INT`, `FOREIGN KEY`, `NOT NULL`
-- category_id `INT`, `FOREIGN KEY`, `NOT NULL` 
 - model_id `INT`, `FOREIGN KEY`
 - sender_type `VARCHAR(10)`, `NOT NULL`, #sender_type can only be HUMAN or AI
 - message_text `TEXT`, `NOT NULL`
@@ -105,12 +102,12 @@
 
 ## 11. response
 - response_id `INT`, `PRIMARY KEY`
-- message_id `INT`, `FOREIGN KEY`, `NOT NULL`
-- response `TEXT`, `NOT NULL`
+- message_id `INT`, `FOREIGN KEY`, `NOT NULL`, `UNIQUE`
 - tokens_received `INT`, `NOT NULL`
 - response_time_ms `INT`, `NOT NULL`
 - cost `DECIMAL(10,6)`, `NOT NULL`
 - received_at `TIMESTAMP`, `NOT NULL`
+- status `VARCHAR(10)`, `NOT NULL`, #status can only be SUCCESS or FAILED
 
 Business Rules : 
 1. A human can create zero or many prompts, but each one must only be created by one human.
