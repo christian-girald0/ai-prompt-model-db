@@ -184,10 +184,8 @@ To accomplish this, we have defined the following entities and attributes for ou
 
 
 # Relationships
-1. Provider - Provides - Model
-A provider can serve many models while each model is served by one provider. The cardinality is 1:N. Provider has partial participation while modle has total participation.
-
-
+### 1. provider - Provides - Model
+A provider can provide many models, while each model is porivuded by one provider.The cardinality is 1:N. Provider has partial participation, while model has total participation.
 ---
 
 
