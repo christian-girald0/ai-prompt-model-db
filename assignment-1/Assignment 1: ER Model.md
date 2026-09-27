@@ -20,9 +20,15 @@ September 27, 2026
 ---
 
 
-This database supports a program that manages and facilitates the usage of AI models from different providers for a human.
+This database supports a program that offers AI prompt and model management as a paid service. To design it, we made some assumptions as follows: 
 
-To accomplish this, we have defined the following entities and attributes for our `ai-prompt-and-model-management-system-database`
+- Humans pay to use the service. That's why we store their payment methods and payments.
+- The program allows access to models from diffrent providers through the use of APIs. As is common in the industry, providers may charge in a per token-basis. That's why each model stores its input and output price per million tokens.
+- Every AI message is stored as a message, and the more ellaborate details of the API call (like tokens, response time and derived cost) are saved in a response.
+- Humans are able to save prompts to reuse at a later time, if they please. Every edit made to a prompt is kept as a new version.
+- Finally, paying providers is out of scope for this intended database.
+
+Assuming that, we have defined the following entities and attributes for our `ai-prompt-and-model-management-system-database`
 
 
 ---
