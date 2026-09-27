@@ -207,5 +207,4 @@ To accomplish this, we have define the following entities and attributes for our
 
 # Entity-Relationship diagram
 
-![Entity-Relationship diagram](/ai-prompt-model-db/assignment-1/er-diagram.drawio.svg)
-
+![Entity-Relationship diagram](er-diagram.png)
