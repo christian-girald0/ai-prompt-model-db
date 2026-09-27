@@ -209,13 +209,16 @@ To accomplish this, we have defined the following entities and attributes for ou
 
 # Weak Entity
 
-A `prompt_version` is a weak entity because it can't exists without its prompt. That means, a `prompt_version` like "version 1.2" has a meaningful definition only when that version number carries a prompt with it. That's why each version is identified by its `prompt_id` + its `version_number`, which is the partial key. 
+A `prompt_version` is a weak entity because it can't exist without its prompt. That means, a `prompt_version` like "version 1" has a meaningful definition only when we know what prompt it belongs to. That's why each version is identified by its `prompt_id` + the partial key: `version_number`.
+This can be relevant when letting humans keep the full story of every change made to a prompt with concrete timelines. 
 
 ---
 
 
 # Multivalued Attribute
 
+We've got `effort_level` as a multivalued attribute. This means that one model can provide different effort levels at the same time. In our case, we have chosen *High*, *Medium* and *Low*, and each model supports one or more. 
+When a human creates a message, the `effort_used` is one of `effort_level` offered by the model chosen.
 
 ---
 
