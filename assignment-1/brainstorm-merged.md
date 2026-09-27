@@ -69,12 +69,13 @@
 - created_at `TIMESTAMP`, `NOT NULL` 
 - last_updated `TIMESTAMP`, `NOT NULL`
 - status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`, #status can only be ACTIVE, ARCHIVED or DELETED
-- is_favourite `BOOLEAN`, `DEFAULT TRUE`
+- is_favourite `BOOLEAN`, `NOT NULL`, `DEFAULT TRUE`
 
 ## 8. prompt_version
 - prompt_id `INT`, `FOREIGN KEY`, `NOT NULL`
 - version_number `INT`, `NOT NULL`, #version_number has to be >0
 - prompt_text `TEXT`, `NOT NULL`
+- token_count `INT`, `NOT NULL`
 - change_note `VARCHAR(255)`
 - created_at `TIMESTAMP`, `NOT NULL`
 - `PRIMARY KEY (prompt_id, version_number)`
@@ -109,7 +110,7 @@
 - received_at `TIMESTAMP`, `NOT NULL`
 - status `VARCHAR(10)`, `NOT NULL`, #status can only be SUCCESS or FAILED
 
-Business Rules : 
+# Business Rules : 
 1. A human can create zero or many prompts, but each one must only be created by one human.
 2. A human has zero or many payment_methods, but a payment_method must belong to exactly one human.
 3. Zero or many payments are related to a payment_method and every payment is associated with exactly one payment method.
