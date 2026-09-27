@@ -1,4 +1,4 @@
-# *Assignment 1: Database Application & ER/EER Modelling*
+# ***Assignment 1: Database Application & ER/EER Modelling***
 
 ## **Group 31: AI Prompt & Model Management System**
 
@@ -15,6 +15,7 @@ Professor: Haytham Qushtom
 Wilfrid Laurier University
 
 September 27, 2026
+
 
 ---
 
@@ -184,31 +185,36 @@ To accomplish this, we have defined the following entities and attributes for ou
 
 
 # Relationships
-### 1. PROVIDER - PROVIDES - MODEL : A provider can provide many models, while each model is porivuded by one provider.The cardinality is 1:N. PROVIDER has partial participation, while MODEL has total participation.
-### 2. MODEL — GENERATES — MESSAGE : A model can create multiple AI messages, however, each individual AI message is created by only a single model. Cardinality is 1:N, MODEL has partial participation, and MESSAGE has partial because a human does not generate a model.
-### 3. MESSAGE — TRACKED_BY — RESPONSE : For AI messages, there can only be one response, while a human message has no response. The cardinality is 1:1. MESSAGE has partial participation and RESPONSE total participation.
-### 4. CONVERSATION — CREATES — MESSAGE : One conversation can consist of multiple messages while each message belongs to a single conversation. Cardinality: 1:N, CONVERSATION participates; MESSAGE total participations.
-### 5. HUMAN — STARTS — CONVERSATION : Many conversations can be started by one human whilst each conversation is initiated by 1 human. The cardinality is 1:N HUMAN (partial) CONVERSATION.
-### 6. HUMAN — CREATES — PROMPT : One human can write a lot, and one prompt is written by one human. Since to Implement one in many. The participation shall HUMAN be partial and prompt total.
-### 7. HUMAN — OWNS — PAYMENT_METHOD : One human may own many PaymentMethods but each PaymentMethod belongs to one human. Cardinality is 1:N, with HUMAN having partial participation and PAYMENT_METHOD, total participation.
-### 8. PAYMENT_METHOD — USED_FOR — PAYMENT : One payment method can be used in several payments but one payment only uses one payment method. Cardinality 1:N Partial on PAYMENT_METHOD Total on PAYMENT.
-### 9. PROMPT_CATEGORY — CLASSIFIES — PROMPT : A category prompt can contain many prompts, whilst a prompt belongs to one category. The cardinality is 1:N, PROMPT_CATEGORY partial participation, PROMPT partial participation.
-### 10. PROMPT — HAS_VERSION — PROMPT_VERSION : One prompt can have multiple prompt versions and each prompt version can only belong to one particular prompt. The cardinality is 1:N and PROMPT_VERSION is totally characterized because it has to exist with its parent which is PROMPT.
 
+**1. PROVIDER - PROVIDES - MODEL**
+A provider can provide many models, while each model is provided by one provider. The cardinality is 1:N. PROVIDER has partial participation, while MODEL has total participation.
 
+**2. MODEL — GENERATES — MESSAGE**
+A model can create multiple AI messages, however, each individual AI message is created by only a single model. Cardinality is 1:N, MODEL has partial participation, and MESSAGE has partial because a human does not generate a model.
 
+**3. MESSAGE — TRACKED_BY — RESPONSE**
+For AI messages, there can only be one response, while a human message has no response. The cardinality is 1:1. MESSAGE has partial participation and RESPONSE total participation.
 
+**4. CONVERSATION — CREATES — MESSAGE**
+One conversation can consist of multiple messages while each message belongs to a single conversation. Cardinality: 1:N, CONVERSATION participates; MESSAGE total participations.
 
+**5. HUMAN — STARTS — CONVERSATION**
+Many conversations can be started by one human whilst each conversation is initiated by 1 human. The cardinality is 1:N HUMAN (partial) CONVERSATION.
 
+**6. HUMAN — CREATES — PROMPT**
+One human can write a lot, and one prompt is written by one human. Since to Implement one in many. The participation shall HUMAN be partial and prompt total.
 
+**7. HUMAN — OWNS — PAYMENT_METHOD**
+One human may own many PaymentMethods but each PaymentMethod belongs to one human. Cardinality is 1:N, with HUMAN having partial participation and PAYMENT_METHOD, total participation.
 
+**8. PAYMENT_METHOD — USED_FOR — PAYMENT**
+One payment method can be used in several payments but one payment only uses one payment method. Cardinality 1:N Partial on PAYMENT_METHOD Total on PAYMENT.
 
+**9. PROMPT_CATEGORY — CLASSIFIES — PROMPT**
+A category prompt can contain many prompts, whilst a prompt belongs to one category. The cardinality is 1:N, PROMPT_CATEGORY partial participation, PROMPT partial participation.
 
-
-
-
-
-
+**10. PROMPT — HAS_VERSION — PROMPT_VERSION**
+One prompt can have multiple prompt versions and each prompt version can only belong to one particular prompt. The cardinality is 1:N and PROMPT_VERSION is totally characterized because it has to exist with its parent which is PROMPT.
 
 
 ---
@@ -217,15 +223,25 @@ To accomplish this, we have defined the following entities and attributes for ou
 # Business Rules
 
 1. A human can create zero or many prompts, but each one must only be created by one human.
+
 2. A human has zero or many payment_methods, but a payment_method must belong to exactly one human.
+
 3. Zero or many payments are related to a payment_method and every payment is associated with exactly one payment method.
+
 4. A provider can provide 0 or many models, but given a model it must have only one provider.
+
 5. prompt_category: Can classify 0 or more prompts. but A prompt belongs to 0 or 1 prompt_category
+
 6. One or many prompt versions can belong to one prompt but prompt_version must belong to a single prompt. A prompt version has to comply with its parent prompt, they cannot exist independently.
+
 7. The combination of prompt_id and version_number must be unique for each prompt_version.
+
 8. One human can have zero or many conversations, but each belongs to exactly one Human.
+
 9. Because a conversation has zero or many messages, but each message relates to exactly one conversation.
+
 10. A model can create zero or several AI messages. Human message = no model needed, AI message = need a model.
+
 11. Each AI message has exactly one response, and each response belongs to exactly one AI message. Human messages have no response.
 
 
