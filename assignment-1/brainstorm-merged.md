@@ -61,7 +61,7 @@
 - last_updated `TIMESTAMP`, `NOT NULL`
 - status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'` #status can only be ACTIVE or INACTIVE
 
-## 7. Prompt
+## 7. prompt
 - prompt_id `INT`, `PRIMARY KEY`
 - human_id `INT`, `FOREIGN KEY`, `NOT NULL`
 - category_id `INT`, `FOREIGN KEY`
@@ -71,7 +71,7 @@
 - status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`, #status can only be ACTIVE, ARCHIVED or DELETED
 - is_favourite `BOOLEAN`, `DEFAULT TRUE`
 
-## 8. Prompt_version
+## 8. prompt_version
 - prompt_id `INT`, `FOREIGN KEY`, `NOT NULL`
 - version_number `INT`, `NOT NULL`, #version_number has to be >0
 - prompt_text `TEXT`, `NOT NULL`
@@ -120,3 +120,4 @@ Business Rules :
 8. One human can have zero or many conversations, but each belongs to exactly one Human.
 9. Because a conversation has zero or many messages, but each message relates to exactly one conversation.
 10. A model can create zero or several AI messages. Human message = no model needed, AI message = need a model.
+11. Each AI message has exactly one response, and each response belongs to exactly one AI message. Human messages have no response.
