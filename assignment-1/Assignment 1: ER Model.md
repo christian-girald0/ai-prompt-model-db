@@ -3,14 +3,17 @@
 ## **Group 31: AI Prompt & Model Management System**
 
 Christian Giraldo - 169110771
+
 Sehaj Grewal - 
 
 
 CP363: Database I 
+
 Professor: Haytham Qushtom
 
 
-Wilfrid Laurier Universite
+Wilfrid Laurier University
+
 September 27, 2026
 
 ---
@@ -18,7 +21,7 @@ September 27, 2026
 
 This database supports a program that manages and facilitates the usage of AI models from different providers for a human.
 
-To accomplish this, we have define the following entities and attributes for our `ai-prompt-and-model-management-system-database`
+To accomplish this, we have defined the following entities and attributes for our `ai-prompt-and-model-management-system-database`
 
 
 ---
@@ -38,7 +41,8 @@ To accomplish this, we have define the following entities and attributes for our
 - terms_accepted_at `TIMESTAMP`, `NOT NULL`
 - last_updated `TIMESTAMP`, `NOT NULL`
 - status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`
-> status can only be ACTIVE or INACTIVE
+
+> `status` can only be ACTIVE or INACTIVE
 
 
 ## 2. payment_method
@@ -49,6 +53,7 @@ To accomplish this, we have define the following entities and attributes for our
 - billing_address `VARCHAR(255)`, `NOT NULL`
 - expiry_date `DATE`, `NOT NULL`
 - is_default `BOOLEAN`, `NOT NULL`, `DEFAULT FALSE`
+
 > `payment_type` can only be VISA, AMEX or MC
 
 
@@ -60,8 +65,9 @@ To accomplish this, we have define the following entities and attributes for our
 - payment_date `TIMESTAMP`, `NOT NULL`
 - status `VARCHAR(10)`, `NOT NULL`
 - transaction_reference `VARCHAR(50)`, `NOT NULL`, `UNIQUE`
-> `amount` has to be >0
-> `status` can only be PENDING, PAID, FAILED
+
+> - `amount` has to be >0
+> - `status` can only be PENDING, PAID, FAILED
 
 
 ## 4. provider
@@ -74,6 +80,7 @@ To accomplish this, we have define the following entities and attributes for our
 - terms_url `VARCHAR(255)`, `NOT NULL`
 - provider_since `DATE`, `NOT NULL`
 - status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`
+
 > `status` can only be ACTIVE or INACTIVE
 
 
@@ -88,11 +95,12 @@ To accomplish this, we have define the following entities and attributes for our
 - input_price_per_million_tokens `DECIMAL(10,4)`, `NOT NULL` 
 - output_price_per_million_tokens `DECIMAL(10,4)`, `NOT NULL`
 - status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`
-> `context_window` has to be >0
-> `effort_level` is multivalued: High, Medium, Low
-> `input_price_per_million_tokens` has to be >0
-> `output_price_per_million_tokens` has to be >0
-> `status` can only be ACTIVE or INACTIVE
+
+> - `context_window` has to be >0
+> - `effort_level` is multivalued: High, Medium, Low
+> - `input_price_per_million_tokens` has to be >0
+> - `output_price_per_million_tokens` has to be >0
+> - `status` can only be ACTIVE or INACTIVE
 
 
 ## 6. prompt_category
@@ -102,6 +110,7 @@ To accomplish this, we have define the following entities and attributes for our
 - created_at `TIMESTAMP`, `NOT NULL`
 - last_updated `TIMESTAMP`, `NOT NULL`
 - status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`
+
 > `status` can only be ACTIVE or INACTIVE
 
 
@@ -114,6 +123,7 @@ To accomplish this, we have define the following entities and attributes for our
 - last_updated `TIMESTAMP`, `NOT NULL`
 - status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`
 - is_favourite `BOOLEAN`, `NOT NULL`, `DEFAULT TRUE`
+
 > `status` can only be ACTIVE, ARCHIVED or DELETED
 
 
@@ -125,7 +135,8 @@ To accomplish this, we have define the following entities and attributes for our
 - change_note `VARCHAR(255)`
 - created_at `TIMESTAMP`, `NOT NULL`
 - `PRIMARY KEY (prompt_id, version_number)`
-> version_number has to be >0
+
+> `version_number` has to be >0
 
 
 ## 9. conversation
@@ -136,6 +147,7 @@ To accomplish this, we have define the following entities and attributes for our
 - last_updated `TIMESTAMP`, `NOT NULL`
 - status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`
 - is_favourite `BOOLEAN`, `NOT NULL`, `DEFAULT FALSE`
+
 > `status` can only be ACTIVE, ARCHIVED or DELETED
 
 
@@ -150,9 +162,10 @@ To accomplish this, we have define the following entities and attributes for our
 - status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`
 - effort_used `VARCHAR(10)`, `NOT NULL`
 - tokens_sent `INT`, `NOT NULL` 
-> `sender_type` can only be HUMAN or AI
-> `sequence_number` has to be >0
-> `status` can only be ACTIVE or DELETED
+
+> - `sender_type` can only be HUMAN or AI
+> - `sequence_number` has to be >0
+> - `status` can only be ACTIVE or DELETED
 
 
 ## 11. response
@@ -163,6 +176,7 @@ To accomplish this, we have define the following entities and attributes for our
 - cost `DECIMAL(10,6)`, `NOT NULL`
 - received_at `TIMESTAMP`, `NOT NULL`
 - status `VARCHAR(10)`, `NOT NULL`
+
 > `status` can only be SUCCESS or FAILED
 
 
@@ -195,6 +209,7 @@ To accomplish this, we have define the following entities and attributes for our
 
 # Weak Entity
 
+A `prompt_version` is a weak entity because it can't exists without its prompt. That means, a `prompt_version` like "version 1.2" has a meaningful definition only when that version number carries a prompt with it. That's why each version is identified by its `prompt_id` + its `version_number`, which is the partial key. 
 
 ---
 
