@@ -18,9 +18,13 @@ September 27, 2026
 
 This database supports a program that manages and facilitates the usage of AI models from different providers for a human.
 
-
 To accomplish this, we have define the following entities and attributes for our `ai-prompt-and-model-management-system-database`
 
+
+---
+
+
+# Entities and Attributes
 
 ## 1. human
 - human_id `INT`, `PRIMARY KEY`
@@ -108,18 +112,20 @@ To accomplish this, we have define the following entities and attributes for our
 - title `VARCHAR(100)`, `NOT NULL`
 - created_at `TIMESTAMP`, `NOT NULL` 
 - last_updated `TIMESTAMP`, `NOT NULL`
-- status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`, #status can only be ACTIVE, ARCHIVED or DELETED
+- status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`
 - is_favourite `BOOLEAN`, `NOT NULL`, `DEFAULT TRUE`
+> `status` can only be ACTIVE, ARCHIVED or DELETED
 
 
 ## 8. prompt_version
 - prompt_id `INT`, `FOREIGN KEY`, `NOT NULL`
-- version_number `INT`, `NOT NULL`, #version_number has to be >0
+- version_number `INT`, `NOT NULL`
 - prompt_text `TEXT`, `NOT NULL`
 - token_count `INT`, `NOT NULL`
 - change_note `VARCHAR(255)`
 - created_at `TIMESTAMP`, `NOT NULL`
 - `PRIMARY KEY (prompt_id, version_number)`
+> version_number has to be >0
 
 
 ## 9. conversation
@@ -128,21 +134,25 @@ To accomplish this, we have define the following entities and attributes for our
 - title `VARCHAR(100)`, `NOT NULL`
 - created_at `TIMESTAMP`, `NOT NULL`
 - last_updated `TIMESTAMP`, `NOT NULL`
-- status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`, #status can only be ACTIVE, ARCHIVED or DELETED
+- status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`
 - is_favourite `BOOLEAN`, `NOT NULL`, `DEFAULT FALSE`
+> `status` can only be ACTIVE, ARCHIVED or DELETED
 
 
 ## 10. message
 - message_id `INT`, `PRIMARY KEY`
 - conversation_id `INT`, `FOREIGN KEY`, `NOT NULL`
 - model_id `INT`, `FOREIGN KEY`
-- sender_type `VARCHAR(10)`, `NOT NULL`, #sender_type can only be HUMAN or AI
+- sender_type `VARCHAR(10)`, `NOT NULL`
 - message_text `TEXT`, `NOT NULL`
-- sequence_number `INT`, `NOT NULL`, #sequence_number has to be >0
+- sequence_number `INT`, `NOT NULL`
 - sent_at `TIMESTAMP`, `NOT NULL`
-- status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`, #status can only be ACTIVE or DELETED
+- status `VARCHAR(10)`, `NOT NULL`, `DEFAULT 'ACTIVE'`
 - effort_used `VARCHAR(10)`, `NOT NULL`
 - tokens_sent `INT`, `NOT NULL` 
+> `sender_type` can only be HUMAN or AI
+> `sequence_number` has to be >0
+> `status` can only be ACTIVE or DELETED
 
 
 ## 11. response
@@ -152,5 +162,43 @@ To accomplish this, we have define the following entities and attributes for our
 - response_time_ms `INT`, `NOT NULL`
 - cost `DECIMAL(10,6)`, `NOT NULL`
 - received_at `TIMESTAMP`, `NOT NULL`
-- status `VARCHAR(10)`, `NOT NULL`, #status can only be SUCCESS or FAILED
+- status `VARCHAR(10)`, `NOT NULL`
+> `status` can only be SUCCESS or FAILED
+
+
+---
+
+
+# Relationships
+
+
+---
+
+
+# Business Rules
+
+1. A human can create zero or many prompts, but each one must only be created by one human.
+2. A human has zero or many payment_methods, but a payment_method must belong to exactly one human.
+3. Zero or many payments are related to a payment_method and every payment is associated with exactly one payment method.
+4. A provider can provide 0 or many models, but given a model it must have only one provider.
+5. prompt_category: Can classify 0 or more prompts. but A prompt belongs to 0 or 1 prompt_category
+6. One or many prompt versions can belong to one prompt but prompt_version must belong to a single prompt. A prompt version has to comply with its parent prompt, they cannot exist independently.
+7. The combination of prompt_id and version_number must be unique for each prompt_version.
+8. One human can have zero or many conversations, but each belongs to exactly one Human.
+9. Because a conversation has zero or many messages, but each message relates to exactly one conversation.
+10. A model can create zero or several AI messages. Human message = no model needed, AI message = need a model.
+11. Each AI message has exactly one response, and each response belongs to exactly one AI message. Human messages have no response.
+
+
+---
+
+
+# Weak Entity
+
+
+---
+
+
+# Multivalued Attribute
+
 
