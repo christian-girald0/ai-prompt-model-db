@@ -113,5 +113,13 @@
 - received_at `TIMESTAMP`, `NOT NULL`
 
 Business Rules : 
-1. A "Human" can create zero or many prompts, but each one must only be created by one human.
-2. 
+1. A human can create zero or many prompts, but each one must only be created by one human.
+2. A human has zero or many payment_methods, but a payment_method must belong to exactly one human.
+3. Zero or many payments are related to a payment_method and every payment is associated with exactly one payment method.
+4. A provider can provide 0 or many models, but given a model it must have only one provider.
+5. prompt_category: Can classify 0 or more prompts. but A prompt belongs to 0 or 1 prompt_category
+6. One or many prompt versions can belong to one prompt but prompt_version must belong to a single prompt. A prompt version has to comply with its parent prompt, they cannot exist independently.
+7. The combination of prompt_id and version_number must be unique for each prompt_version.
+8. One human can have zero or many conversations, but each belongs to exactly one Human.
+9. Because a conversation has zero or many messages, but each message relates to exactly one conversation.
+10. A model can create zero or several AI messages. Human message = no model needed, AI message = need a model.
