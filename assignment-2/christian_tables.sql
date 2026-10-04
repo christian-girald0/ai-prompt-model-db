@@ -55,20 +55,63 @@ CREATE TABLE effort_level (
         FOREIGN KEY (model_id) REFERENCES model (model_id),
 
     CONSTRAINT pk_effort_level
-        PRIMARY KEY (model_id, effort_level)
+        PRIMARY KEY (model_id, effort_level),
+    
+    CONSTRAINT ck_effort_level
+        CHECK(effort_level='HIGH' OR effort_level='MEDIUM' OR effort_level='LOW')
 );
 
 
 CREATE TABLE prompt_category (
-    category_id INT PRIMARY KEY AUTO_INCREMENT
+    category_id INT PRIMARY KEY AUTO_INCREMENT,
+    category_name VARCHAR(50) NOT NULL UNIQUE,
+    description VARCHAR(255),
+    created_at TIMESTAMP NOT NULL,
+    last_updated TIMESTAMP NOT NULL,
+    status VARCHAR(10) NOT NULL DEFAULT 'ACTIVE',
+
+    CONSTRAINT ck_prompt_category_status
+        CHECK(status='ACTIVE' or status='INACTIVE')
 );
 
 
 CREATE TABLE payment_method (
-    payment_method_id INT PRIMARY KEY AUTO_INCREMENT
+    payment_method_id INT PRIMARY KEY AUTO_INCREMENT,
+    human_id INT NOT NULL,
+    payment_type VARCHAR(10) NOT NULL,
+    last_four_digits VARCHAR(4) NOT NULL,
+    billing_address VARCHAR(255) NOT NULL,
+    expiry_date DATE NOT NULL,
+    is_default BOOLEAN NOT NULL DEFAULT FALSE,
+
+    CONSTRAINT fk_payment_method_human
+        FOREIGN KEY (human_id) REFERENCES human (human_id),
+
+    CONSTRAINT ck_payment_method_payment_type
+        CHECK(payment_type="VISA" OR payment_type="AMEX" OR payment_type="MC")
 );
 
 
 CREATE TABLE payment (
-    payment_id INT PRIMARY KEY AUTO_INCREMENT
+    payment_id INT PRIMARY KEY AUTO_INCREMENT,
+    payment_method_id INT NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    iso_payment_currency VARCHAR(3) NOT NULL,
+    payment_date TIMESTAMP NOT NULL,
+    status VARCHAR(10) NOT NULL,
+    transaction_reference VARCHAR(50) NOT NULL UNIQUE,
+
+    CONSTRAINT fk_payment_payment_method
+        FOREIGN KEY (payment_method_id) REFERENCES payment_method(payment_method_id),
+
+    CONSTRAINT ck_payment_amount
+        CHECK(amount >0),
+    CONSTRAINT ck_payment_status
+        CHECK(status='PENDING' OR status='PAID' OR status='FAILED')
+);
+
+
+CREATE TABLE human (
+    human_id INT PRIMARY KEY AUTO_INCREMENT
+
 );
