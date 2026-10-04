@@ -110,10 +110,10 @@ CREATE TABLE prompt (
     created_at TIMESTAMP NOT NULL,
     last_updated TIMESTAMP NOT NULL,
     status VARCHAR(10) NOT NULL DEFAULT 'ACTIVE',
-    is_favourite BOOLEAN DEFAULT TRUE,
+    is_favourite BOOLEAN NOT NULL DEFAULT TRUE,
 
     CONSTRAINT fk_prompt_human
-        FOREIGN KEY (human_id) REFERENCES human(human_id),
+        FOREIGN KEY (human_id) REFERENCES human (human_id),
 
     CONSTRAINT fk_prompt_category
         FOREIGN KEY (category_id) REFERENCES prompt_category(category_id),
@@ -157,7 +157,7 @@ CREATE TABLE conversation (
     is_favourite BOOLEAN NOT NULL DEFAULT FALSE,
 
     CONSTRAINT fk_conversation_human
-        FOREIGN KEY (human_id) REFERENCES human(human_id),
+        FOREIGN KEY (human_id) REFERENCES human (human_id),
 
     CONSTRAINT ck_conversation_status
         CHECK(status='ACTIVE' OR status='ARCHIVED' OR status='DELETED')
@@ -174,7 +174,7 @@ CREATE TABLE message (
     sequence_number INT NOT NULL,
     sent_at TIMESTAMP NOT NULL,
     status VARCHAR(10) NOT NULL DEFAULT 'ACTIVE',
-    effort_used VARCHAR(10),
+    effort_used VARCHAR(10) NOT NULL,
     tokens_sent INT NOT NULL,
 
     CONSTRAINT fk_message_conversation
@@ -191,6 +191,9 @@ CREATE TABLE message (
 
     CONSTRAINT ck_message_status
         CHECK(status='ACTIVE' OR status='DELETED'),
+    
+    CONSTRAINT ck_message_effort_used
+        CHECK(effort_used='HIGH' OR effort_used='MEDIUM' OR effort_used='LOW'),
 
     CONSTRAINT ck_message_tokens_sent
         CHECK(tokens_sent >= 0)
@@ -213,7 +216,7 @@ CREATE TABLE response (
     CONSTRAINT ck_response_tokens_received
         CHECK(tokens_received >= 0),
 
-    CONSTRAINT ck_response_time
+    CONSTRAINT ck_response_response_time_ms
         CHECK(response_time_ms >= 0),
 
     CONSTRAINT ck_response_cost
