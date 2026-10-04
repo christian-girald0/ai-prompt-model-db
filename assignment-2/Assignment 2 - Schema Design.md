@@ -18,3 +18,6 @@ October 04, 2026
 
 ---
 
+## Added `model`, `provider`, 
+![alt text](image.png)
+
