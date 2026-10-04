@@ -5,6 +5,12 @@ CREATE DATABASE ai_prompt_model_db;
 USE ai_prompt_model_db;
 
 
+CREATE TABLE human (
+    human_id INT PRIMARY KEY AUTO_INCREMENT
+
+);
+
+
 CREATE TABLE provider (
     provider_id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL UNIQUE,
@@ -108,10 +114,4 @@ CREATE TABLE payment (
         CHECK(amount >0),
     CONSTRAINT ck_payment_status
         CHECK(status='PENDING' OR status='PAID' OR status='FAILED')
-);
-
-
-CREATE TABLE human (
-    human_id INT PRIMARY KEY AUTO_INCREMENT
-
 );
