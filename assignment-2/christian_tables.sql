@@ -27,7 +27,7 @@ CREATE TABLE model (
     name VARCHAR(100) NOT NULL,
     version VARCHAR(10) NOT NULL,
     context_window INT NOT NULL,
-    -- effort_level VARCHAR(10), #It's own table now
+    -- effort_level VARCHAR(10), #Its own table now
     released_on DATE NOT NULL,
     input_price_per_million_tokens DECIMAL(10,4) NOT NULL,
     output_price_per_million_tokens DECIMAL(10,4) NOT NULL,
