@@ -5,6 +5,7 @@ CREATE DATABASE ai_prompt_model_db;
 USE ai_prompt_model_db;
 
 
+-- TEMP, waiting for Sehaj
 CREATE TABLE human (
     human_id INT PRIMARY KEY AUTO_INCREMENT
 
@@ -40,14 +41,15 @@ CREATE TABLE model (
     status VARCHAR(10) NOT NULL DEFAULT 'ACTIVE',
 
     CONSTRAINT fk_model_provider
-        FOREIGN KEY (provider_id) REFERENCES provider (provider_id),
+        FOREIGN KEY (provider_id) REFERENCES provider (provider_id)
+        ON DELETE RESTRICT,
 
     CONSTRAINT ck_model_context_window
-        CHECK (context_window > 0),
+        CHECK(context_window > 0),
     CONSTRAINT ck_model_input_price_per_million_tokens
-        CHECK (input_price_per_million_tokens > 0),
+        CHECK(input_price_per_million_tokens > 0),
     CONSTRAINT ck_model_output_price_per_million_tokens
-        CHECK (output_price_per_million_tokens > 0),
+        CHECK(output_price_per_million_tokens > 0),
     CONSTRAINT ck_model_status
         CHECK(status='ACTIVE' OR status='INACTIVE')
 );
@@ -58,7 +60,8 @@ CREATE TABLE effort_level (
     effort_level VARCHAR(10) NOT NULL,
 
     CONSTRAINT fk_effort_level_model
-        FOREIGN KEY (model_id) REFERENCES model (model_id),
+        FOREIGN KEY (model_id) REFERENCES model (model_id)
+        ON DELETE CASCADE,
 
     CONSTRAINT pk_effort_level
         PRIMARY KEY (model_id, effort_level),
@@ -77,7 +80,7 @@ CREATE TABLE prompt_category (
     status VARCHAR(10) NOT NULL DEFAULT 'ACTIVE',
 
     CONSTRAINT ck_prompt_category_status
-        CHECK(status='ACTIVE' or status='INACTIVE')
+        CHECK(status='ACTIVE' OR status='INACTIVE')
 );
 
 
@@ -91,10 +94,11 @@ CREATE TABLE payment_method (
     is_default BOOLEAN NOT NULL DEFAULT FALSE,
 
     CONSTRAINT fk_payment_method_human
-        FOREIGN KEY (human_id) REFERENCES human (human_id),
+        FOREIGN KEY (human_id) REFERENCES human (human_id)
+        ON DELETE RESTRICT,
 
     CONSTRAINT ck_payment_method_payment_type
-        CHECK(payment_type="VISA" OR payment_type="AMEX" OR payment_type="MC")
+        CHECK(payment_type='VISA' OR payment_type='AMEX' OR payment_type='MC')
 );
 
 
@@ -108,10 +112,11 @@ CREATE TABLE payment (
     transaction_reference VARCHAR(50) NOT NULL UNIQUE,
 
     CONSTRAINT fk_payment_payment_method
-        FOREIGN KEY (payment_method_id) REFERENCES payment_method(payment_method_id),
+        FOREIGN KEY (payment_method_id) REFERENCES payment_method (payment_method_id)
+        ON DELETE RESTRICT,
 
     CONSTRAINT ck_payment_amount
-        CHECK(amount >0),
+        CHECK(amount > 0),
     CONSTRAINT ck_payment_status
         CHECK(status='PENDING' OR status='PAID' OR status='FAILED')
 );
