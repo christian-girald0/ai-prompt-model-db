@@ -18,13 +18,10 @@ October 04, 2026
 
 ---
 
-## Added `model`, `provider`, 
-![alt text](image.png)
-
 ## Final Schema Execution
 
-![alt text](successful_execution.png)
+![alt text](references/final_db_picture.png)
 
 ## Keys and Constraints
 
-![alt text](keys_constraints.png)
+![alt text](references/keys_constraints.png)
