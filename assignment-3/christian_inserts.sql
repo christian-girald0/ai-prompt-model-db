@@ -136,12 +136,56 @@ INSERT INTO model (
 )
 VALUES(
     1,
-    "GPT-4o",
-    "2024-05-13",
-    128000,
-    '2024-05-13',
-    2.50,
-    10,
+    "GPT-6-Astra",
+    "6",
+    1050000,
+    '2026-09-03',
+    10.0000,
+    50.0000,
+    'ACTIVE'
+);
+
+
+INSERT INTO model (
+    provider_id,
+    name,
+    version,
+    context_window,
+    released_on,
+    input_price_per_million_tokens,
+    output_price_per_million_tokens,
+    status    
+)
+VALUES(
+    1,
+    "GPT-6.1-Sol",
+    "6.1",
+    1050000,
+    '2026-09-29',
+    2.0000,
+    10.0000,
+    'ACTIVE'
+);
+
+
+INSERT INTO model (
+    provider_id,
+    name,
+    version,
+    context_window,
+    released_on,
+    input_price_per_million_tokens,
+    output_price_per_million_tokens,
+    status    
+)
+VALUES(
+    1,
+    "GPT-4.1",
+    "4.1",
+    1047576,
+    '2024-04-14',
+    2.0000,
+    8.0000,
     'ACTIVE'
 );
 
@@ -158,11 +202,143 @@ INSERT INTO model (
 )
 VALUES(
     2,
-    "GPT-4",
-    "2024-05-13",
-    128000,
-    '2024-05-13',
-    2.50,
-    10,
+    "Opus-5.5",
+    "5.5",
+    1000000,
+    '2026-09-22',
+    4.0000,
+    20.0000,
+    'ACTIVE'
+);
+
+
+INSERT INTO model (
+    provider_id,
+    name,
+    version,
+    context_window,
+    released_on,
+    input_price_per_million_tokens,
+    output_price_per_million_tokens,
+    status    
+)
+VALUES(
+    2,
+    "Sonnet-5.5",
+    "5.5",
+    1000000,
+    '2026-09-28',
+    2.0000,
+    10.0000,
+    'ACTIVE'
+);
+
+
+INSERT INTO model (
+    provider_id,
+    name,
+    version,
+    context_window,
+    released_on,
+    input_price_per_million_tokens,
+    output_price_per_million_tokens,
+    status    
+)
+VALUES(
+    2,
+    "Sonnet-4",
+    "4",
+    200000,
+    '2025-05-22',
+    3.0000,
+    15.0000,
+    'INACTIVE'
+);
+
+
+INSERT INTO model (
+    provider_id,
+    name,
+    version,
+    context_window,
+    released_on,
+    input_price_per_million_tokens,
+    output_price_per_million_tokens,
+    status    
+)
+VALUES(
+    2,
+    "Haiku-5.5",
+    "5.5",
+    1000000,
+    '2026-10-07',
+    0.1000,
+    0.5000,
+    'ACTIVE'
+);
+
+
+INSERT INTO model (
+    provider_id,
+    name,
+    version,
+    context_window,
+    released_on,
+    input_price_per_million_tokens,
+    output_price_per_million_tokens,
+    status    
+)
+VALUES(
+    3,
+    "Gemini-4-Argon",
+    "4",
+    1048576,
+    '2026-10-13',
+    2.0000,
+    10.0000,
+    'ACTIVE'
+);
+
+
+INSERT INTO model (
+    provider_id,
+    name,
+    version,
+    context_window,
+    released_on,
+    input_price_per_million_tokens,
+    output_price_per_million_tokens,
+    status    
+)
+VALUES(
+    3,
+    "Gemini-3.8-Flash",
+    "3.8",
+    1048576,
+    '2026-10-13',
+    2.0000,
+    10.0000,
+    'ACTIVE'
+);
+
+
+INSERT INTO model (
+    provider_id,
+    name,
+    version,
+    context_window,
+    released_on,
+    input_price_per_million_tokens,
+    output_price_per_million_tokens,
+    status    
+)
+VALUES(
+    3,
+    "Gemini-3.8-Flash",
+    "3.8",
+    1048576,
+    '2026-10-13',
+    2.0000,
+    10.0000,
     'ACTIVE'
 );
