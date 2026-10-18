@@ -1,6 +1,6 @@
 USE ai_prompt_model_db;
 
--- 7. PROVIDER
+-- 1. PROVIDER
 INSERT INTO provider (
     name,
     email,
@@ -14,11 +14,11 @@ INSERT INTO provider (
 VALUES (
     'OpenAI',
     'info@openai.com',
-    '7-800-242-8478',
-    '7455 3rd Street, San Francisco, CA, 94758, USA',
+    '1-800-242-8478',
+    '1455 3rd Street, San Francisco, CA, 94158, USA',
     'www.openai.com',
     'openai.com/policies/terms-of-use',
-    '2026-09-70',
+    '2026-09-10',
     'ACTIVE'
 );
 
@@ -35,10 +35,10 @@ INSERT INTO provider (
 VALUES (
     'Anthropic',
     'info@anthropic.com',
-    '548 Market Street, San Francisco, CA, 94704, USA',
+    '548 Market Street, San Francisco, CA, 94104, USA',
     'www.anthropic.com',
     'anthropic.com/legal/consumer-terms',
-    '2026-09-70',
+    '2026-09-10',
     'ACTIVE'
 );
 
@@ -57,10 +57,10 @@ VALUES (
     'Google',
     'info@google.com',
     '650-253-0000',
-    '7600 Amphitheatre Parkway, Mountain View, CA, 94043, USA',
+    '1600 Amphitheatre Parkway, Mountain View, CA, 94043, USA',
     'www.ai.google.com',
     'policies.google.com/terms',
-    '2026-09-70',
+    '2026-09-10',
     'ACTIVE'
 );
 
@@ -77,10 +77,10 @@ INSERT INTO provider (
 VALUES (
     'Meta',
     'info@meta.com',
-    '7 Meta Way, Menlo Park, CA, 94025, USA',
+    '1 Meta Way, Menlo Park, CA, 94025, USA',
     'www.ai.meta.com',
     'meta.com/legal/terms',
-    '2026-09-70',
+    '2026-09-10',
     'ACTIVE'
 );
 
@@ -98,11 +98,11 @@ INSERT INTO provider (
 VALUES (
     'Microsoft',
     'info@microsoft.com',
-    '7-877-568-2495',
+    '1-877-568-2495',
     'One Microsoft Way, Redmond, WA, 98052, USA',
     'www.microsoft.com/ai',
     'microsoft.com/en-us/servicesagreement',
-    '2026-09-70',
+    '2026-09-10',
     'ACTIVE'
 );
 
@@ -120,7 +120,7 @@ VALUES (
     'info@xai.com',
     'www.x.ai',
     'x.ai/legal/terms-of-service',
-    '2026-09-70',
+    '2026-09-10',
     'INACTIVE'
 );
 
@@ -137,12 +137,12 @@ INSERT INTO model (
     status    
 )
 VALUES(
-    7,
+    1,
     'GPT-6-Astra',
     '6',
-    7050000,
+    1050000,
     '2026-09-03',
-    70.0000,
+    10.0000,
     50.0000,
     'ACTIVE'
 );
@@ -159,13 +159,13 @@ INSERT INTO model (
     status    
 )
 VALUES(
-    7,
-    'GPT-6.7-Sol',
-    '6.7',
-    7050000,
+    1,
+    'GPT-6.1-Sol',
+    '6.1',
+    1050000,
     '2026-09-29',
     2.0000,
-    70.0000,
+    10.0000,
     'ACTIVE'
 );
 
@@ -181,11 +181,11 @@ INSERT INTO model (
     status    
 )
 VALUES(
-    7,
-    'GPT-4.7',
-    '4.7',
-    7047576,
-    '2025-04-74',
+    1,
+    'GPT-4.1',
+    '4.1',
+    1047576,
+    '2025-04-14',
     2.0000,
     8.0000,
     'ACTIVE'
@@ -206,7 +206,7 @@ VALUES(
     2,
     'Opus-5.5',
     '5.5',
-    7000000,
+    1000000,
     '2026-09-22',
     4.0000,
     20.0000,
@@ -228,10 +228,10 @@ VALUES(
     2,
     'Sonnet-5.5',
     '5.5',
-    7000000,
+    1000000,
     '2026-09-28',
     2.0000,
-    70.0000,
+    10.0000,
     'ACTIVE'
 );
 
@@ -253,7 +253,7 @@ VALUES(
     200000,
     '2025-05-22',
     3.0000,
-    75.0000,
+    15.0000,
     'INACTIVE'
 );
 
@@ -272,9 +272,9 @@ VALUES(
     2,
     'Haiku-5.5',
     '5.5',
-    7000000,
-    '2026-70-07',
-    0.7000,
+    1000000,
+    '2026-10-07',
+    0.1000,
     0.5000,
     'ACTIVE'
 );
@@ -294,10 +294,10 @@ VALUES(
     3,
     'Gemini-4-Argon',
     '4',
-    7048576,
-    '2026-70-73',
+    1048576,
+    '2026-10-13',
     2.0000,
-    70.0000,
+    10.0000,
     'ACTIVE'
 );
 
@@ -316,7 +316,7 @@ VALUES(
     3,
     'Gemini-3.8-Flash',
     '3.8',
-    7048576,
+    1048576,
     '2026-09-02',
     0.7500,
     3.7500,
@@ -338,8 +338,8 @@ VALUES(
     3,
     'Gemini-2.5-Flash',
     '2.5',
-    7048576,
-    '2025-06-77',
+    1048576,
+    '2025-06-17',
     0.3000,
     2.5000,
     'INACTIVE'
@@ -359,9 +359,9 @@ INSERT INTO model (
 VALUES(
     4,
     'Muse-Wonder',
-    '7.0',
-    7048576,
-    '2026-70-72',
+    '1.0',
+    1048576,
+    '2026-10-12',
     4.0000,
     20.0000,
     'ACTIVE'
@@ -381,10 +381,10 @@ INSERT INTO model (
 VALUES(
     4,
     'Muse-Spark',
-    '7.3',
-    7048576,
+    '1.3',
+    1048576,
     '2026-09-02',
-    7.2500,
+    1.2500,
     4.2500,
     'ACTIVE'
 );
@@ -404,10 +404,10 @@ VALUES(
     4,
     'Llama-3.3-70B',
     '3.3',
-    737072,
-    '2024-72-06',
-    7.0400,
-    7.0400,
+    131072,
+    '2024-12-06',
+    1.0400,
+    1.0400,
     'INACTIVE'
 );
 
@@ -424,12 +424,12 @@ INSERT INTO model (
 )
 VALUES(
     5,
-    'Mai-Code-7.7-Flash',
-    '7.7',
+    'Mai-Code-1.1-Flash',
+    '1.1',
     256000,
-    '2026-08-77',
+    '2026-08-11',
     0.2000,
-    7.2000,
+    1.2000,
     'ACTIVE'
 );
 
@@ -448,9 +448,9 @@ VALUES(
     5,
     'Phi-4',
     '4',
-    76384,
-    '2024-72-72',
-    0.7250,
+    16384,
+    '2024-12-12',
+    0.1250,
     0.5000,
     'INACTIVE'
 );
@@ -471,7 +471,7 @@ VALUES(
     'Grok-4.7',
     '4.7',
     500000,
-    '2026-09-27',
+    '2026-09-21',
     2.0000,
     6.0000,
     'ACTIVE'
@@ -565,7 +565,7 @@ VALUES(
 ),
 (
     'Marketing and business ideas',
-    '',
+    'Marketing and business ideas',
     '2026-09-22 00:00:00',
     '2026-09-25 00:00:00',
     'ACTIVE'
@@ -578,8 +578,8 @@ VALUES(
     'ACTIVE'
 ),
 (
-    'Writting help',
-    '',
+    'Writing help',
+    'Writing help',
     '2026-09-10 00:00:00',
     '2026-09-10 00:00:00',
     'ACTIVE'
@@ -609,15 +609,15 @@ VALUES (
     '1234',
     '123 King Street, Waterloo, ON, N0N 0N0',
     '2030-01-01',
-    'TRUE'
+    TRUE
 ),
 (
     1,
     'AMEX',
     '5005',
     '123 King Street, Waterloo, ON, N0N 0N0',
-    '2026-01-01',
-    'FALSE'
+    '2026-09-30',
+    FALSE
 ),
 (
     2,
@@ -625,7 +625,7 @@ VALUES (
     '5678',
     '456 University Ave, Toronto, ON, N1N 1N1',
     '2029-02-01',
-    'TRUE'
+    TRUE
 ),
 (
     3,
@@ -633,7 +633,7 @@ VALUES (
     '9012',
     '789 Queen St, Waterloo, ON, N2N 2N2',
     '2028-03-01',
-    'TRUE'
+    TRUE
 ),
 (
     4,
@@ -641,15 +641,15 @@ VALUES (
     '3456',
     '1011 Weber Street, Milton, ON, N3N 3N3',
     '2027-04-01',
-    'TRUE'
+    TRUE
 ),
 (
     5,
     'AMEX',
     '7890',
     '112 Margaret Ave, Kitchener, ON, N4N 4N4',
-    '2026-01-01',
-    'FALSE'
+    '2026-09-30',
+    TRUE
 ),
 (
     7,
@@ -657,7 +657,7 @@ VALUES (
     '1120',
     '3456 Franklin Blvd, Cambridge, ON, N5N 5N5',
     '2030-01-01',
-    'TRUE'
+    TRUE
 ),
 (
     8,
@@ -665,7 +665,7 @@ VALUES (
     '2230',
     '6874 Bloor St, Toronto, ON, N6N 6N6',
     '2030-01-01',
-    'TRUE'
+    TRUE
 );
 
 
@@ -674,8 +674,136 @@ VALUES (
 INSERT INTO payment (
     payment_method_id,
     amount,
-    iso_payment_curency,
+    iso_payment_currency,
     payment_date,
     status,
     transaction_reference
 )
+VALUES(
+    1,
+    25.00,
+    'CAD',
+    '2026-09-10 10:20:00',
+    'PAID',
+    'P1-20260910-0001'
+),
+(
+    1,
+    25.00,
+    'CAD',
+    '2026-10-10 01:00:00',
+    'PAID',
+    'P1-20261010-0002'
+),
+(
+    2,
+    10.00,
+    'CAD',
+    '2026-09-20 02:00:00',
+    'PAID',
+    'E2-20260920-0003'
+),
+(
+    2,
+    10.00,
+    'CAD',
+    '2026-10-05 02:00:00',
+    'FAILED',
+    'E2-20261005-0004'
+),
+(
+    3,
+    25.00,
+    'CAD',
+    '2026-09-11 09:15:00',
+    'PAID',
+    'P3-20260911-0005'
+),
+(
+    3,
+    25.00,
+    'CAD',
+    '2026-10-11 03:00:00',
+    'PAID',
+    'P3-20261011-0006'
+),
+(
+    4,
+    20.00,
+    'USD',
+    '2026-09-12 11:30:00',
+    'PAID',
+    'P4-20260912-0007'
+),
+(
+    4,
+    20.00,
+    'USD',
+    '2026-10-12 04:00:00',
+    'PENDING',
+    'P4-20261012-0008'
+),
+(
+    5,
+    25.00,
+    'CAD',
+    '2026-09-15 13:30:00',
+    'PAID',
+    'P5-20260915-0009'
+),
+(
+    5,
+    50.00,
+    'CAD',
+    '2026-09-22 05:00:00',
+    'PAID',
+    'E5-20260922-0010'
+),
+(
+    5,
+    25.00,
+    'CAD',
+    '2026-10-15 06:00:00',
+    'PAID',
+    'P5-20261015-0011'
+),
+(
+    6,
+    25.00,
+    'CAD',
+    '2026-09-18 08:30:00',
+    'PAID',
+    'P6-20260918-0012'
+),
+(
+    6,
+    25.00,
+    'CAD',
+    '2026-10-18 07:00:00',
+    'FAILED',
+    'P6-20261018-0013'
+),
+(
+    7,
+    25.00,
+    'CAD',
+    '2026-09-22 12:15:00',
+    'PAID',
+    'P7-20260922-0014'
+),
+(
+    8,
+    20.00,
+    'USD',
+    '2026-09-25 10:30:00',
+    'FAILED',
+    'P8-20260925-0015'
+),
+(
+    8,
+    20.00,
+    'USD',
+    '2026-09-25 10:20:00',
+    'PAID',
+    'P8-20260925-0016'
+);
