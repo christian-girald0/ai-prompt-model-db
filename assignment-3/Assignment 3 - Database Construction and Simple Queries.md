@@ -14,17 +14,17 @@ Professor: Haytham Qushtom
 
 
 Wilfrid Laurier University
-October 04, 2026
+October 18, 2026
 
 
 ---
-With the schema produced during assignment 3, we have populated this database as shown below.
+With the schema produced during Assignment 2, we have populated this database as shown below.
 
 ---
 
-## Populating `ai-prompt-mode-db.sql`
+## Populating `ai-prompt-model-db.sql`
 
-![ai-prompt-mode-db insertion](references/final_insertion.png)
+![ai-prompt-model-db insertion](references/final_insertion.png)
 
 
 ## Showing `provider`
@@ -1215,10 +1215,150 @@ VALUES(
 
 ## Queries
 
-#### 1. 
+#### 1. Active models from active providers showing cheapest output per million tokens:
 
----
+```SQL
+USE ai_prompt_model_db;
+SELECT
+    p.name AS provider,
+    m.name AS model,
+    m.input_price_per_million_tokens AS input_price_pmt,
+    m.output_price_per_million_tokens AS output_price_pmt
 
-## Relational Algebra 
+FROM model AS m
 
----
+INNER JOIN provider AS p
+    ON m.provider_id = p.provider_id
+
+WHERE m.status = 'ACTIVE' AND
+    p.status = 'ACTIVE'
+
+ORDER BY m.output_price_per_million_tokens;
+```
+
+![alt text](references/query1.png)
+
+ACTIVE <- σ model.status = 'ACTIVE' AND provider.status = 'ACTIVE' (model ⋈ model.provider_id = provider.provider_id provider)
+
+RESULT(provider, model, input_price_pmt, output_price_pmt) <- π provider.name, model.name, model.input_price_per_million_tokens, model.output_price_per_million_tokens (ACTIVE)
+
+
+#### 2. Models available per provider:
+
+```SQL
+USE ai_prompt_model_db;
+SELECT
+    p.name AS provider,
+    COUNT(m.model_id) AS models,
+    AVG(m.input_price_per_million_tokens) AS average_input_price_pmt,
+    AVG(m.output_price_per_million_tokens) AS average_output_price_pmt
+
+FROM provider AS p
+
+INNER JOIN model AS m
+    ON p.provider_id = m.provider_id
+    
+GROUP BY p.name;
+```
+
+![alt text](references/query2.png)
+
+PM <- provider ⋈ provider.provider_id = model.provider_id model
+
+RESULT(provider, models, average_input_price_pmt, average_output_price_pmt) <- provider.name ℱ COUNT model.model_id, AVERAGE model.input_price_per_million_tokens, AVERAGE model.output_price_per_million_tokens (PM)
+
+
+#### 3. Prompts per category:
+
+```SQL
+USE ai_prompt_model_db;
+SELECT
+    c.category_name AS category,
+    c.status AS status,
+    COUNT(p.prompt_id) AS prompts
+
+FROM prompt_category AS c
+
+LEFT JOIN prompt AS p
+    ON c.category_id = p.category_id
+
+GROUP BY
+    c.category_name,
+    c.status;
+```
+
+![alt text](references/query3.png)
+
+CP <- prompt_category ⟕ prompt_category.category_id = prompt.category_id prompt
+
+RESULT(category, status, prompts) <- prompt_category.category_name, prompt_category.status ℱ COUNT prompt.prompt_id (CP)
+
+
+#### 4. Total payments by currency and status:
+
+```SQL
+USE ai_prompt_model_db;
+SELECT
+    iso_payment_currency AS `currency`,
+    status AS `status`,
+    COUNT(payment_id) AS `payments`,
+    SUM(amount) AS `total_amount`
+
+FROM payment AS p
+
+GROUP BY
+    iso_payment_currency,
+    status;
+```
+
+![alt text](references/query4.png)
+
+RESULT(currency, status, payments, total_amount) <- iso_payment_currency, status ℱ COUNT payment_id, SUM amount (payment)
+
+
+#### 5. Cards whose latest payment failed:
+
+```SQL
+USE ai_prompt_model_db;
+SELECT
+    h.first_name AS first_name,
+    h.last_name AS last_name,
+    pm.payment_type AS card_type,
+    pm.last_four_digits AS last_four_digits,
+    pm.expiry_date AS expiry_date,
+    p.payment_date AS failed_on,
+    p.amount AS total_amount,
+    p.iso_payment_currency AS currency
+
+FROM payment AS p
+
+INNER JOIN payment_method AS pm
+    ON p.payment_method_id = pm.payment_method_id
+INNER JOIN human AS h
+    ON pm.human_id = h.human_id
+
+WHERE p.status = 'FAILED' AND
+    p.payment_date = (SELECT MAX(p2.payment_date)
+                      FROM payment p2
+                      WHERE p2.payment_method_id = p.payment_method_id);
+```
+
+![alt text](references/query5.png)
+
+LATEST(card_id, last_date) <- payment_method_id ℱ MAXIMUM payment_date (payment)
+
+LAST_PAY <- payment ⋈ payment.payment_method_id = LATEST.card_id AND payment.payment_date = LATEST.last_date LATEST
+
+FAILED_LAST <- σ status = 'FAILED' (LAST_PAY)
+
+CARD <- FAILED_LAST ⋈ FAILED_LAST.payment_method_id = payment_method.payment_method_id payment_method
+
+FULL <- CARD ⋈ payment_method.human_id = human.human_id human
+
+RESULT(first_name, last_name, card_type, last_four_digits, expiry_date, failed_on, total_amount, currency) <- π first_name, last_name, payment_type, last_four_digits, expiry_date, payment_date, amount, iso_payment_currency (FULL)
+
+
+--- 
+
+## Views
+
