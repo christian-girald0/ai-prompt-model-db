@@ -86,6 +86,9 @@ INNER JOIN human AS h
 WHERE p.status = 'FAILED' AND
     p.payment_date = (SELECT MAX(p2.payment_date)
                       FROM payment p2
-                      WHERE p2.payment_method_id = p.payment_method_id);
+                      WHERE p2.payment_method_id = p.payment_method_id)
+
+ORDER BY
+    total_paid DESC;
 
 
