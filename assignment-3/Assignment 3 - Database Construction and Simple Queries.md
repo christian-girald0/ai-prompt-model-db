@@ -18,7 +18,16 @@ October 18, 2026
 
 
 ---
-With the schema produced during Assignment 2, we have populated this database as shown below.
+
+This database supports a program that offers AI prompt and model management as a paid service. To design it, we made some assumptions as follows: 
+
+- Humans pay to use the service. That's why we store their payment methods and payments.
+- The program allows access to models from different providers through the use of APIs. As is common in the industry, providers may charge on a per token-basis. That's why each model stores its input and output price per million tokens.
+- Every AI reply is stored as a message, and the more elaborate details of the API call (like tokens, response time and cost) are saved in a response.
+- Humans are able to save prompts to reuse at a later time, if they please. Every edit made to a prompt is kept as a new version.
+- Finally, paying providers is out of scope for this intended database.
+
+Under those assumptions and following Assignment 2's schema, the code below populates our `ai_prompt_model_db`.
 
 ---
 
