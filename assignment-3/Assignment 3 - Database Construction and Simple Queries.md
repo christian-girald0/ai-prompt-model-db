@@ -1369,6 +1369,169 @@ RESULT(first_name, last_name, card_type, last_four_digits, expiry_date, failed_o
 
 --- 
 
+
+#### 6. Active users listed alphabetically:
+
+```SQL
+USE ai_prompt_model_db;
+SELECT human_id, first_name, last_name, email, status
+FROM human
+WHERE status = 'ACTIVE'
+ORDER BY first_name ASC;
+```
+
+![Query 6 Results](references/query6.png)
+
+**Relational Algebra:**
+
+ACTIVE <- σ status = 'ACTIVE' (human)
+
+RESULT(human_id, first_name, last_name, email, status) <- π human_id, first_name, last_name, email, status (ACTIVE)
+
+#### 7. Conversations with their users:
+
+```SQL
+USE ai_prompt_model_db;
+SELECT h.first_name, h.last_name,
+       c.title AS conversation_title,
+       c.created_at AS date_created,
+       c.status AS conversation_status
+FROM human AS h
+INNER JOIN conversation AS c
+    ON h.human_id = c.human_id
+ORDER BY c.created_at DESC;
+```
+
+![Query 7 Results](references/query7.png)
+
+**Relational Algebra:**
+
+HC <- human ⋈ human.human_id = conversation.human_id conversation
+
+RESULT(first_name, last_name, conversation_title, date_created, conversation_status) <- π first_name, last_name, title, created_at, conversation.status (HC)
+
+#### 8. Number of conversations per user:
+
+```SQL
+USE ai_prompt_model_db;
+SELECT h.first_name, h.last_name,
+       COUNT(c.conversation_id) AS total_conversations
+FROM human AS h
+LEFT JOIN conversation AS c
+    ON h.human_id = c.human_id
+GROUP BY h.human_id, h.first_name, h.last_name
+ORDER BY total_conversations DESC;
+```
+
+![Query 8 Results](references/query8.png)
+
+**Relational Algebra:**
+
+HC <- human ⟕ human.human_id = conversation.human_id conversation
+
+RESULT(first_name, last_name, total_conversations) <- human.human_id, human.first_name, human.last_name ℱ COUNT conversation.conversation_id (HC)
+
+#### 9. Users who have created more than one prompt (non-correlated subquery):
+
+```SQL
+USE ai_prompt_model_db;
+SELECT h.first_name, h.last_name, h.email
+FROM human AS h
+WHERE h.human_id IN (
+    SELECT p.human_id
+    FROM prompt AS p
+    GROUP BY p.human_id
+    HAVING COUNT(p.prompt_id) > 1
+)
+ORDER BY h.first_name ASC;
+```
+
+![Query 9 Results](references/query9.png)
+
+**Relational Algebra:**
+
+PROMPT_COUNTS(human_id, prompt_count) <- human_id ℱ COUNT prompt_id (prompt)
+
+MULTIPLE <- σ prompt_count > 1 (PROMPT_COUNTS)
+
+MATCHED <- human ⋈ human.human_id = MULTIPLE.human_id MULTIPLE
+
+RESULT(first_name, last_name, email) <- π first_name, last_name, email (MATCHED)
+
+#### 10. Most recent message in each conversation (correlated subquery):
+
+```SQL
+USE ai_prompt_model_db;
+SELECT c.title AS conversation_title,
+       m.sender_type AS sender,
+       m.message_text AS latest_message,
+       m.sent_at AS date_sent
+FROM message AS m
+INNER JOIN conversation AS c
+    ON m.conversation_id = c.conversation_id
+WHERE m.sent_at = (
+    SELECT MAX(m2.sent_at)
+    FROM message AS m2
+    WHERE m2.conversation_id = m.conversation_id
+)
+ORDER BY m.sent_at DESC;
+```
+
+![Query 10 Results](references/query10.png)
+
+**Relational Algebra:**
+
+LATEST(conversation_id, latest_sent_at) <- conversation_id ℱ MAX sent_at (message)
+
+LAST_MESSAGES <- message ⋈ message.conversation_id = LATEST.conversation_id AND message.sent_at = LATEST.latest_sent_at LATEST
+
+FULL <- LAST_MESSAGES ⋈ LAST_MESSAGES.conversation_id = conversation.conversation_id conversation
+
+RESULT(conversation_title, sender, latest_message, date_sent) <- π conversation.title, sender_type, message_text, sent_at (FULL)
+
+#### 11. Responses costing more than the average response cost in other conversations (correlated subquery):
+
+```SQL
+USE ai_prompt_model_db;
+SELECT c.title AS conversation_title,
+       m.message_text AS ai_message,
+       r.cost AS response_cost,
+       r.response_time_ms AS response_time
+FROM response AS r
+INNER JOIN message AS m
+    ON r.message_id = m.message_id
+INNER JOIN conversation AS c
+    ON m.conversation_id = c.conversation_id
+WHERE r.cost > (
+    SELECT AVG(r2.cost)
+    FROM response AS r2
+    INNER JOIN message AS m2
+        ON r2.message_id = m2.message_id
+    WHERE m2.conversation_id <> m.conversation_id
+)
+ORDER BY r.cost DESC;
+```
+
+![Query 11 Results](references/query11.png)
+
+**Relational Algebra (extended RA):**
+
+RM <- response ⋈ response.message_id = message.message_id message
+
+OTHER <- ρ_{r2,m2}(RM)
+
+COMPARISONS <- σ m2.conversation_id ≠ message.conversation_id (RM × OTHER)
+
+AVERAGES(response_id, other_average) <- response_id ℱ AVG r2.cost (COMPARISONS)
+
+ABOVE_AVERAGE <- σ response.cost > other_average (RM ⋈ RM.response_id = AVERAGES.response_id AVERAGES)
+
+FULL <- ABOVE_AVERAGE ⋈ message.conversation_id = conversation.conversation_id conversation
+
+RESULT(conversation_title, ai_message, response_cost, response_time) <- π conversation.title, message_text, cost, response_time_ms (FULL)
+
+---
+
 ## Views
 
 #### 1. Billing summary: 
@@ -1406,4 +1569,55 @@ CREATE VIEW billing AS
 #### Billing Summary execution:
 
 ![alt text](references/view1_execution.png)
+
+
+#### 2. User Conversation Summary:
+
+```SQL
+USE ai_prompt_model_db;
+
+CREATE VIEW user_conversation_summary AS
+    SELECT
+        h.first_name AS first_name,
+        h.last_name AS last_name,
+        COUNT(c.conversation_id) AS total_conversations,
+        SUM(CASE WHEN c.status = 'ACTIVE' THEN 1 ELSE 0 END) AS active_conversations,
+        SUM(CASE WHEN c.is_favourite = TRUE THEN 1 ELSE 0 END) AS favourite_conversations
+    FROM human AS h
+    LEFT JOIN conversation AS c
+        ON h.human_id = c.human_id
+    GROUP BY
+        h.human_id,
+        h.first_name,
+        h.last_name
+    ORDER BY total_conversations DESC;
+```
+
+#### 3. Model Response Summary:
+
+```SQL
+CREATE VIEW model_response_summary AS
+    SELECT
+        m.name AS model_name,
+        COUNT(r.response_id) AS total_responses,
+        ROUND(AVG(r.response_time_ms), 2) AS average_response_time,
+        ROUND(AVG(r.cost), 6) AS average_response_cost,
+        SUM(r.cost) AS total_response_cost
+    FROM model AS m
+    INNER JOIN message AS msg
+        ON m.model_id = msg.model_id
+    INNER JOIN response AS r
+        ON msg.message_id = r.message_id
+    GROUP BY
+        m.model_id,
+        m.name
+    ORDER BY total_response_cost DESC;
+```
+
+#### User Conversation Summary execution:
+![User Conversation Summary](references/view2.png)
+
+#### Model Response Summary execution:
+![Model Response Summary](references/view3.png)
+
 
