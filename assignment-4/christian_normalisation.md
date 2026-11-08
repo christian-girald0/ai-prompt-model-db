@@ -212,7 +212,7 @@ payment(payment_id, payment_method_id, amount, iso_payment_currency, payment_dat
 
 - *Determinants*
     - payment_id (FD1)
-    - name (FD2)
+    - transaction_reference (FD2)
 
 **Normal Forms**
 
