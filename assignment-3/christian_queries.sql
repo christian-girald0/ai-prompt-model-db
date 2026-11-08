@@ -89,6 +89,6 @@ WHERE p.status = 'FAILED' AND
                       WHERE p2.payment_method_id = p.payment_method_id)
 
 ORDER BY
-    total_paid DESC;
+    total_amount DESC;
 
 

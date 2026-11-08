@@ -258,3 +258,289 @@ payment(payment_id, payment_method_id, amount, iso_payment_currency, payment_dat
 > `payment` is in BCNF because every determinant in the table is a candidate key
 
 Therefore, decomposition is not needed for `payment`
+
+
+---
+
+A small program to create, load, query and exit the database can be found below. This program assumes it is run from the root of our repo.
+
+```python
+"""
+This program loads our ai-prompt-model-db.sql and provides a simple CLI 
+menu to create, load and query the database.
+"""
+# --- IMPORTS ---
+import subprocess
+
+# --- CONSTANTS ---
+SCHEMA_FILE = "assignment-2/schema.sql"
+DB_FILE = "assignment-3/ai-prompt-model-db.sql"
+C_QUERY_FILE = "assignment-3/christian_queries.sql"
+COMMAND = ["mysql", "-u", "root", "-t"]
+DB_NAME = "ai_prompt_model_db"
+
+
+print(f"Welcome to the AI Prompt Model Database CLI! This program will help you create, load, and query the database '{DB_NAME}\n'")
+
+while True:
+    print(f"""\n
+    Menu:
+    1. Create database
+    2. Load database
+    3. Query database
+    4. Exit
+    """)
+
+    choice = input("Please select your option: ")
+
+    if choice == "1":
+        # create database
+        file = SCHEMA_FILE
+        command = COMMAND
+        response = f"{DB_NAME} has been created!"
+
+    elif choice == "2":
+        # load database
+        file = DB_FILE
+        command = COMMAND
+        response = f"Data has been inserted into {DB_NAME}"
+
+    elif choice == "3":
+        # query database
+        file = C_QUERY_FILE
+        command = ["mysql", "-u", "root", "-t", "-v"]
+        response = "All queries ran!"
+
+    elif choice == "4":
+        print("Adios!")
+        break
+
+    else:
+        print("Wrong option! Please select either 1, 2, 3, 4.")
+        continue
+
+    with open(file) as fv:
+        result = subprocess.run(command, stdin=fv)
+
+    if result.returncode == 0:
+        print(response)
+    else:
+        print("Yikes, that didn't work. Maybe try to create the database first (1), then populate it (2)")
+```
+
+---
+
+## Program run: 
+
+/Users/christiangiraldo/.local/bin/python3.15 /Users/christiangiraldo/Documents/education/wlu/2026-fall/cp363/ai-prompt-model-db/assignment-4/ai_prompt_model.py
+christiangiraldo@Mac:~/Documents/education/wlu/2026-fall/cp363/ai-prompt-model-db % /
+Users/christiangiraldo/.local/bin/python3.15 /Users/christiangiraldo/Documents/educat
+ion/wlu/2026-fall/cp363/ai-prompt-model-db/assignment-4/ai_prompt_model.py
+Welcome to the AI Prompt Model Database CLI! This program will help you create, load, and query the database 'ai_prompt_model_db
+'
+
+
+    Menu:
+    1. Create database
+    2. Load database
+    3. Query database
+    4. Exit
+    
+Please select your option: 1
+ai_prompt_model_db has been created!
+
+
+    Menu:
+    1. Create database
+    2. Load database
+    3. Query database
+    4. Exit
+    
+Please select your option: 2
+Data has been inserted into ai_prompt_model_db
+
+
+    Menu:
+    1. Create database
+    2. Load database
+    3. Query database
+    4. Exit
+    
+Please select your option: 3
+--------------
+USE ai_prompt_model_db
+--------------
+
+--------------
+-- 1. Active models from active providers showing cheapest output per million tokens
+--------------
+
+--------------
+SELECT
+    p.name AS provider,
+    m.name AS model,
+    m.input_price_per_million_tokens AS input_price_pmt,
+    m.output_price_per_million_tokens AS output_price_pmt
+
+FROM model AS m
+
+INNER JOIN provider AS p
+    ON m.provider_id = p.provider_id
+
+WHERE m.status = 'ACTIVE' AND
+    p.status = 'ACTIVE'
+ORDER BY m.output_price_per_million_tokens
+--------------
+
++-----------+--------------------+-----------------+------------------+
+| provider  | model              | input_price_pmt | output_price_pmt |
++-----------+--------------------+-----------------+------------------+
+| Anthropic | Haiku-5.5          |          0.1000 |           0.5000 |
+| Microsoft | Mai-Code-1.1-Flash |          0.2000 |           1.2000 |
+| Google    | Gemini-3.8-Flash   |          0.7500 |           3.7500 |
+| Meta      | Muse-Spark         |          1.2500 |           4.2500 |
+| OpenAI    | GPT-4.1            |          2.0000 |           8.0000 |
+| OpenAI    | GPT-6.1-Sol        |          2.0000 |          10.0000 |
+| Anthropic | Sonnet-5.5         |          2.0000 |          10.0000 |
+| Google    | Gemini-4-Argon     |          2.0000 |          10.0000 |
+| Anthropic | Opus-5.5           |          4.0000 |          20.0000 |
+| Meta      | Muse-Wonder        |          4.0000 |          20.0000 |
+| OpenAI    | GPT-6-Astra        |         10.0000 |          50.0000 |
++-----------+--------------------+-----------------+------------------+
+--------------
+-- 2. Models available per provider
+--------------
+
+--------------
+SELECT
+    p.name AS provider,
+    COUNT(m.model_id) AS models,
+    AVG(m.input_price_per_million_tokens) AS average_input_price_pmt,
+    AVG(m.output_price_per_million_tokens) AS average_output_price_pmt
+FROM provider AS p
+
+INNER JOIN model AS m
+    ON p.provider_id = m.provider_id
+GROUP BY p.name
+--------------
+
++-----------+--------+-------------------------+--------------------------+
+| provider  | models | average_input_price_pmt | average_output_price_pmt |
++-----------+--------+-------------------------+--------------------------+
+| Anthropic |      4 |              2.27500000 |              11.37500000 |
+| Google    |      3 |              1.01666667 |               5.41666667 |
+| Meta      |      3 |              2.09666667 |               8.43000000 |
+| Microsoft |      2 |              0.16250000 |               0.85000000 |
+| OpenAI    |      3 |              4.66666667 |              22.66666667 |
+| xAI       |      1 |              2.00000000 |               6.00000000 |
++-----------+--------+-------------------------+--------------------------+
+--------------
+-- 3. Prompts per category
+--------------
+
+--------------
+SELECT
+    c.category_name AS category,
+    c.status AS status,
+    COUNT(p.prompt_id) AS prompts
+
+FROM prompt_category AS c
+
+LEFT JOIN prompt AS p
+    ON c.category_id = p.category_id
+
+GROUP BY
+    c.category_name,
+    c.status
+--------------
+
++------------------------------+----------+---------+
+| category                     | status   | prompts |
++------------------------------+----------+---------+
+| Databases and SQL            | ACTIVE   |       2 |
+| Coding and debugging         | ACTIVE   |       2 |
+| Study help                   | ACTIVE   |       1 |
+| Personal finances            | ACTIVE   |       1 |
+| Marketing and business ideas | ACTIVE   |       1 |
+| School planning              | ACTIVE   |       0 |
+| Writing help                 | ACTIVE   |       0 |
+| Moving help                  | INACTIVE |       0 |
++------------------------------+----------+---------+
+--------------
+-- 4. Total payments by currency and status
+--------------
+
+--------------
+SELECT
+    iso_payment_currency AS `currency`,
+    status AS `status`,
+    COUNT(payment_id) AS `payments`,
+    SUM(amount) AS `total_amount`
+
+FROM payment AS p
+
+GROUP BY
+    iso_payment_currency,
+    status
+--------------
+
++----------+---------+----------+--------------+
+| currency | status  | payments | total_amount |
++----------+---------+----------+--------------+
+| CAD      | PAID    |       10 |       260.00 |
+| CAD      | FAILED  |        2 |        35.00 |
+| USD      | PAID    |        2 |        40.00 |
+| USD      | PENDING |        1 |        20.00 |
+| USD      | FAILED  |        1 |        20.00 |
++----------+---------+----------+--------------+
+--------------
+-- 5. Cards whose latest payment failed
+--------------
+
+--------------
+SELECT
+    h.first_name AS first_name,
+    h.last_name AS last_name,
+    pm.payment_type AS card_type,
+    pm.last_four_digits AS last_four_digits,
+    pm.expiry_date AS expiry_date,
+    p.payment_date AS failed_on,
+    p.amount AS total_amount,
+    p.iso_payment_currency AS currency
+
+FROM payment AS p
+
+INNER JOIN payment_method AS pm
+    ON p.payment_method_id = pm.payment_method_id
+INNER JOIN human AS h
+    ON pm.human_id = h.human_id
+
+WHERE p.status = 'FAILED' AND
+    p.payment_date = (SELECT MAX(p2.payment_date)
+                      FROM payment p2
+                      WHERE p2.payment_method_id = p.payment_method_id)
+
+ORDER BY
+    total_amount DESC
+--------------
+
++------------+-----------+-----------+------------------+-------------+---------------------+--------------+----------+
+| first_name | last_name | card_type | last_four_digits | expiry_date | failed_on       | total_amount | currency |
++------------+-----------+-----------+------------------+-------------+---------------------+--------------+----------+
+| Ben        | Brown     | AMEX      | 7890             | 2026-09-30  | 2026-10-18 07:00:00 |        25.00 | CAD      |
+| Sehaj      | Grewal    | AMEX      | 5005             | 2026-09-30  | 2026-10-05 02:00:00 |        10.00 | CAD      |
++------------+-----------+-----------+------------------+-------------+---------------------+--------------+----------+
+All queries ran!
+
+
+    Menu:
+    1. Create database
+    2. Load database
+    3. Query database
+    4. Exit
+    
+Please select your option: 4
+Adios!
+christiangiraldo@Mac:~/Documents/education/wlu/2026-fall/cp363/ai-prompt-model-db % 
+
+
