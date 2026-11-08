@@ -19,23 +19,22 @@ provider(provider_id, name, email, phone, address, website, terms_url, provider_
 - *Partial dependencies:*
     There are none as both candidate keys are single attributes and no FD has part of a key on its left side
 - *Transitive dependencies*
-    There are none as non-key attributes don't determine another non-key attributes
-
-**BCNF**
+    There are none as non-key attributes don't determine another non-key attribute
 
 - *Determinants*
     - provider_id (FD1)
     - name (FD2)
 
+**Normal Forms**
+
 > `provider` is in 1NF because every attribute has a single value and `provider` has a primary key
 
-> `provider` is in 2NF because it is in 1NF and every non-key column depends on the whole of each cadidate key
+> `provider` is in 2NF because it is in 1NF and every non-key column depends on the whole of each candidate key
 
 > `provider` is in 3NF because it is in 2NF with no transitive dependencies 
 
 > `provider` is in BCNF because every determinant in the table is a candidate key
 
 Therefore, decomposition is not needed for `provider`
-
 
 
