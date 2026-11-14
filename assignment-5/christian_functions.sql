@@ -26,7 +26,7 @@ BEGIN
 RETURN IF (v_total IS NULL, 0, v_total);
 
 END //
-DELIMITER;
+DELIMITER ;
 
 
 -- 2. CC status
@@ -48,7 +48,24 @@ BEGIN
     );
 
 END //
-DELIMITER
+DELIMITER ;
 
 
--- 3. 
+-- 3. Total tokens per second
+DELIMITER //
+
+CREATE FUNCTION totalTokensPerSecond(p_tokens INT, p_time INT)
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+NO SQL
+
+BEGIN
+    RETURN IF(
+        p_time IS NULL 
+        OR p_time <= 0,
+        NULL,
+        ROUND(p_tokens / (p_time/1000), 2)
+    );
+
+END //
+DELIMITER ;
