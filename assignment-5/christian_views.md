@@ -29,6 +29,8 @@ CREATE VIEW prompt_overview AS (
 );
 ```
 
+![alt text](references/prompt_overview.png)
+
 
 ### 2. Usage
 We want to answer the question, what are my user's usage like?
@@ -73,6 +75,9 @@ CREATE VIEW usage_overview AS (
 );
 ```
 
+![alt text](references/usage_overview.png)
+
+
 ### 3. Active models that aren't used
 We want to answer the question, what models have not been used?
 
@@ -93,3 +98,11 @@ CREATE VIEW active_models_not_used AS (
         AND m.model_id NOT IN (SELECT model_id FROM message WHERE model_id IS NOT NULL)
 );
 ```
+
+![alt text](references/active_models_not_used.png)
+
+
+---
+Confirmation for all views inserted
+
+![alt text](references/all_views.png)
