@@ -31,6 +31,47 @@ CREATE VIEW prompt_overview AS (
 
 ### 2. Usage
 
+```sql
+CREATE VIEW usage AS (
+    SELECT
+        first_name,
+        COUNT(*) AS number_of_conversations,
+        SUM(tokens_sent) AS total_tokens_sent,
+        SUM(tokens_received) AS total_tokens_received,
+        SUM(cost) AS total_cost,
+        ROUND(AVG(cost), 6) AS average_cost_per_conversation
+    
+    FROM (
+        SELECT 
+            h.human_id,
+            h.first_name,
+            c.conversation_id,
+            SUM(m.tokens_sent) AS tokens_sent,
+            SUM(m.tokens_received) AS tokens_received,
+            SUM(conversation_cost) AS cost,
+            ROUND(AVG(conversation_cost)) AS average_cost_per_conversation
+        FROM human AS h
 
+        JOIN conversation AS c
+            ON c.human_id = h.human_id
+        JOIN message AS m
+            ON m.conversation_id = c.conversation_id
+        LEFT JOIN response AS r
+            ON r.message_id = m.message_id
+        
+        GROUP BY 
+            h.human_id,
+            h.first_name,
+            c.conversation_id
+    )
 
+    GROUP BY
+        human_id,
+        first_name
+);
+```
 
+## 3. Active models that aren't used
+
+``` sql
+```
