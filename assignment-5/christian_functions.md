@@ -89,3 +89,54 @@ Confirmation for all functions inserted
 ![alt text](references/functions.png)
 
 
+---
+Using functions with data: 
+
+### 1. Using conversationCost
+```sql
+SELECT 
+    title, 
+    conversationCost(conversation_id) AS cost
+
+FROM conversation
+
+ORDER BY 
+    cost DESC;
+```
+
+![alt text](references/costConversation.png)
+
+
+### 2. Using checkCCStatus
+```sql
+SELECT 
+    payment_type, 
+    last_four_digits, 
+    expiry_date,
+    checkCCStatus(expiry_date) AS card_status
+
+FROM payment_method;
+```
+
+![alt text](references/checkCCStatus.png)
+
+
+### 3. Using totalTokensPerSecond
+```sql
+SELECT 
+    mo.name AS model,
+    r.tokens_received,
+    r.response_time_ms,
+    totalTokensPerSecond(r.tokens_received, r.response_time_ms) AS tokens_per_second
+
+FROM response r JOIN message m
+    ON r.message_id = m.message_id
+
+JOIN model mo
+    ON m.model_id = mo.model_id
+
+ORDER BY 
+    tokens_per_second DESC;
+```
+
+![alt text](references/totalTokensPerSecond.png)
