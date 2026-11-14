@@ -35,7 +35,7 @@ BEGIN
 END //
 DELIMITER ;
 
-CALL getHumanReport(1); --Report for human_id 1
+CALL getHumanReport(1); -- Report for human_id 1
 ```
 
 ![alt text](references/human_report.png)
