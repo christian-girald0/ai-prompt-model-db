@@ -2,6 +2,7 @@
 ---
 
 ### 1. Prompt Overview
+We want to answer the question, what are my stats for every prompt?
 
 ```sql
 CREATE VIEW prompt_overview AS (
@@ -18,7 +19,7 @@ CREATE VIEW prompt_overview AS (
         WHERE prompt_id = prompt.prompt_id) AS number_of_versions,
         (SELECT
             MAX(created_at) 
-        FROM primpt_version
+        FROM prompt_version
         WHERE prompt_id = prompt.prompt_id) AS last_edited_on
     
     FROM prompt
@@ -30,9 +31,10 @@ CREATE VIEW prompt_overview AS (
 
 
 ### 2. Usage
+We want to answer the question, what are my user's usage like?
 
 ```sql
-CREATE VIEW usage AS (
+CREATE VIEW usage_overview AS (
     SELECT
         first_name,
         COUNT(*) AS number_of_conversations,
@@ -47,9 +49,9 @@ CREATE VIEW usage AS (
             h.first_name,
             c.conversation_id,
             SUM(m.tokens_sent) AS tokens_sent,
-            SUM(m.tokens_received) AS tokens_received,
-            SUM(conversation_cost) AS cost,
-            ROUND(AVG(conversation_cost)) AS average_cost_per_conversation
+            SUM(r.tokens_received) AS tokens_received,
+            SUM(r.cost) AS cost
+
         FROM human AS h
 
         JOIN conversation AS c
@@ -63,7 +65,7 @@ CREATE VIEW usage AS (
             h.human_id,
             h.first_name,
             c.conversation_id
-    )
+    ) AS t
 
     GROUP BY
         human_id,
@@ -71,7 +73,23 @@ CREATE VIEW usage AS (
 );
 ```
 
-## 3. Active models that aren't used
+### 3. Active models that aren't used
+We want to answer the question, what models have not been used?
 
 ``` sql
+CREATE VIEW active_models_not_used AS (
+    SELECT
+        p.name AS provider,
+        m.name AS model,
+        m.released_on AS released_on,
+        m.output_price_per_million_tokens AS output_price_per_million_tokens
+    
+    FROM model AS m
+
+    JOIN provider AS p
+        ON p.provider_id = m.provider_id
+    
+    WHERE m.status = 'ACTIVE' 
+        AND m.model_id NOT IN (SELECT model_id FROM message WHERE model_id IS NOT NULL)
+);
 ```
