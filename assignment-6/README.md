@@ -22,7 +22,7 @@
 From the assignment-6 folder, run the script below to load our database: 
 
 ```bash
-mysql -u root -p < db-build.sql
+mysql -u root -p < ../db-build.sql
 ```
 
 You will be prompted to enter a password for root. If you don't have one, simply leave it blank.
