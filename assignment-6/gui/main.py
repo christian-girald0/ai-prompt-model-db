@@ -182,7 +182,47 @@ with tables_tab:
                     st.error(str(error))
 
 # Procedures tab
+with procedures_tab:
+    # Human report
+    st.subheader("Human report (getHumanReport) ")
 
+    columns, humans = db.run_select(
+        """
+        SELECT 
+            human_id,
+            first_name,
+            last_name
+        FROM human;
+        """
+    )
+    human_labels = []
 
+    for human in humans:
+        human_labels.append(str(human[0]) + " - " + human[1] + " " + human[2])
 
+    selected_human = st.selectbox("Human ", human_labels)
 
+    if st.button("Show report "):
+        human_id = humans[human_labels.index(selected_human)][0]
+        columns, rows = db.run_select("CALL getHumanReport(%s);", (human_id,))
+        st.dataframe(pd.DataFrame(rows, columns=columns))
+
+    # Remove expired cards
+    st.subheader("Remove expired cards (removeExpiredCards) ")
+
+    if st.button("Remove expired cards"):
+        result = db.run_procedure("removeExpiredCards", (0,))
+        st.success(str(result[0]) + "card(s) removed")
+
+    # Archive conversations
+    st.subheader("Old conversations (archiveConversation)")
+
+    date = st.date_input("Archive conversations last updated before ")
+
+    if st.button("Archive"):
+        try:
+            result = db.run_procedure("archiveConversation", (str(date) + " 00:00:00", 0))
+            st.success(str(result[1]) + " conversation(s) archived")
+
+        except mysql.connector.Error as error:
+            st.error(str(error))
