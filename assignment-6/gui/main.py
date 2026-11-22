@@ -102,84 +102,84 @@ with tables_tab:
 
         clicked = st.form_submit_button("Add row")
 
-        if clicked:
-            columns_to_add = []
-            values_to_add = []
+    if clicked:
+        columns_to_add = []
+        values_to_add = []
+
+        for i in range(len(columns)):
+            if add_box[i] != "":
+                columns_to_add.append(columns[i])
+                values_to_add.append(add_box[i])
+
+        try:
+            count = tables_edit.add_row(table, columns_to_add, values_to_add)
+            st.session_state["message"] = str(count) + " rows added to " + table
+            st.rerun()
+
+        except mysql.connector.Error as error:
+            st.error(str(error))
+
+
+    # Edit
+    st.subheader("Edit or delete a row ")
+
+    row_label = []
+
+    for row in rows:
+        label = ""
+
+        for key in keys:
+            label += key + " " + str(row[columns.index(key)]) + " "
+        row_label.append(label)
+
+    selected = st.selectbox("row", row_label)
+
+    if selected is not None:
+        row = rows[row_label.index(selected)]
+        key_values = []
+
+        for key in keys:
+            key_values.append(row[columns.index(key)])
+
+        with st.form("edit_form"):
+            edit_box = []
 
             for i in range(len(columns)):
-                if add_box[i] != "":
-                    columns_to_add.append(columns[i])
-                    values_to_add.append(add_box[i])
+                value = row[i]
+
+                if value is None:
+                    value = ""
+                edit_box.append(st.text_input(columns[i], value=str(value), key="edit " + table + " " + selected + " " + columns[i]))
+
+            save_button = st.form_submit_button("Save changes")
+            delete_button = st.form_submit_button("Delete row")
+
+        if save_button:
+            values = []
+
+            for value in edit_box:
+                if value == "":
+                    values.append(None)
+                else:
+                    values.append(value)
 
             try:
-                count = tables_edit.add_row(table, columns_to_add, values_to_add)
-                st.session_state["message"] = str(count) + " rows added to " + table
+                count = tables_edit.edit_row(table, columns, values, key_values)
+                st.session_state["message"] = str(count) + " rows changed in " + table
                 st.rerun()
 
             except mysql.connector.Error as error:
                 st.error(str(error))
 
+        if delete_button:
 
-        # Edit
-        st.subheader("Edit or delete a row ")
+            try:
+                count = tables_edit.delete_row(table, key_values)
+                st.session_state["message"] = str(count) + " rows deleted from " + table
+                st.rerun()
 
-        row_label = []
-
-        for row in rows:
-            label = ""
-
-            for key in keys:
-                label += key + " " + str(row[columns.index(key)]) + " "
-            row_label.append(label)
-
-        selected = st.selectbox("row", row_label)
-
-        if selected is not None:
-            row = rows[row_label.index(selected)]
-            key_values = []
-
-            for key in keys:
-                key_values.append(row[columns.index(key)])
-
-            with st.form("edit_form"):
-                edit_box = []
-
-                for i in range(len(columns)):
-                    value = row[i]
-
-                    if value is None:
-                        value = ""
-                    edit_box.append(st.text_input(columns[i], value=str(value), key="edit " + table + " " + selected + " " + columns[i]))
-
-                save_button = st.form_submit_button("Save changes")
-                delete_button = st.form_submit_button("Delete row")
-
-            if save_button:
-                values = []
-
-                for value in edit_box:
-                    if value == "":
-                        values.append(None)
-                    else:
-                        values.append(value)
-
-                try:
-                    count = tables_edit.edit_row(table, columns, values, key_values)
-                    st.session_state["message"] = str(count) + " rows changed in " + table
-                    st.rerun()
-
-                except mysql.connector.Error as error:
-                    st.error(str(error))
-
-            if delete_button:
-
-                try:
-                    count = tables_edit.delete_row(table, key_values)
-                    st.session_state["message"] = str(count) + " rows deleted from " + table
-                    st.rerun()
-
-                except mysql.connector.Error as error:
-                    st.error(str(error))
+            except mysql.connector.Error as error:
+                st.error(str(error))
 
 # Procedures tab
 with procedures_tab:
@@ -212,7 +212,7 @@ with procedures_tab:
 
     if st.button("Remove expired cards"):
         result = db.run_procedure("removeExpiredCards", (0,))
-        st.success(str(result[0]) + "card(s) removed")
+        st.success(str(result[0]) + " card(s) removed")
 
     # Archive conversations
     st.subheader("Old conversations (archiveConversation)")
