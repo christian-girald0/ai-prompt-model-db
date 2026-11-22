@@ -4,7 +4,7 @@
 
 - Queries tab: it runs all queries developed. Select one from the list and hit "Run"
 
-- Tables tab: it shows all rows from any table selected. One can alos add, edit or delete rows
+- Tables tab: it shows all rows from any table selected. One can also add, edit or delete rows
 
 - Procedures tab: it runs the three different procedures developed
 
@@ -14,24 +14,24 @@
 - `gui/main.py`: Streamlit app
 - `gui/queries.py`: All queries developed
 - `gui/views.py`: All views developed
-- `gui/tables_edit.py`: Helped for adding, editing, and deleting rows from the database
-- `gui/requirements.txt`: required dependences and libraries 
+- `gui/tables_edit.py`: Helper/functions for adding, editing, and deleting rows from the database
+- `gui/requirements.txt`: Required dependencies and libraries 
 
 ## Running the app
 
-From the root for assignment-6, run the script below to load our database: 
+From the assignment-6 folder, run the script below to load our database: 
 
-```python
+```bash
 mysql -u root -p < db-build.sql
 ```
 
-You will be prompted to enter a password for root. If you don't have one, like I do, simply leave it blank.
+You will be prompted to enter a password for root. If you don't have one, simply leave it blank.
 
 ## Setting up Python
 
-From the gui foder, create and activate the virtual environment and install required packages:
+From the gui folder, create and activate the virtual environment and install required packages:
 
-```python
+```bash
 cd assignment-6/gui
 python3 -m venv .venv
 source .venv/bin/activate
@@ -42,7 +42,7 @@ pip install -r requirements.txt
 
 From the gui folder with the virtual environment activated (source .venv/bin/activate), run: 
 
-```python
+```bash
 streamlit run main.py
 ```
 
