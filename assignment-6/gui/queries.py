@@ -441,3 +441,44 @@ WHERE COALESCE(pay.paid_transactions, 0) > 0
     OR COALESCE(u.responses, 0) > 0
 ORDER BY paid_amount DESC, h.human_id;
 """
+
+
+CONVERSATION_COST="""
+SELECT 
+    title, 
+    conversationCost(conversation_id) AS cost
+
+FROM conversation
+
+ORDER BY 
+    cost DESC;
+"""
+
+
+CHECK_CC_STATUS="""
+SELECT 
+    payment_type, 
+    last_four_digits, 
+    expiry_date,
+    checkCCStatus(expiry_date) AS card_status
+
+FROM payment_method;
+"""
+
+
+TOTAL_TOKENS_PER_SECOND="""
+SELECT 
+    mo.name AS model,
+    r.tokens_received,
+    r.response_time_ms,
+    totalTokensPerSecond(r.tokens_received, r.response_time_ms) AS tokens_per_second
+
+FROM response r JOIN message m
+    ON r.message_id = m.message_id
+
+JOIN model mo
+    ON m.model_id = mo.model_id
+
+ORDER BY 
+    tokens_per_second DESC;
+"""
