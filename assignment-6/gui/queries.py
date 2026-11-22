@@ -239,7 +239,7 @@ ORDER BY cost_rank, provider;
 """
 
 
-HUMANS_WITH_SUCCESFUL_PAYMENTS="""
+HUMANS_WITH_SUCCESSFUL_PAYMENTS="""
 SELECT
     h.human_id,
     h.first_name,
