@@ -49,7 +49,21 @@ Otherwise, it goes through:
 ![alt text](references/adding_human.png)
 
 Final table after adding a test human:
-![alt text](human_after_insertion.png)
+![alt text](references/human_after_insertion.png)
+
+To delete an entry that's still referenced fails per constraints:
+![alt text](references/deleting_human_wrong.png)
+
+But, when deleting one without references:
+![alt text](references/deleting_human.png)
+
+To edit an entry:
+
+Original:
+![alt text](references/human_before_change.png)
+
+Edited: 
+![alt text](references/human_after_change.png)
 
 
 ## Procedures
