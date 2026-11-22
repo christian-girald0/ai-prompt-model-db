@@ -1,0 +1,6 @@
+# requirements.txt file
+# lists all dependencies and external libs needed to run our gui
+
+pandas
+streamlit
+mysql-connector-python
