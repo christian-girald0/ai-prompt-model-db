@@ -3,47 +3,44 @@
 
 ## Group 31: AI Prompt & Model Management System
 
-**Christian Giraldo**  
-**Sehaj Grewal**
+Christian Giraldo - 169110771  
+Sehaj Grewal - 169091023
 
-**CP363: Database I**  
-**Professor: Haytham Qushtom**  
-**Wilfrid Laurier University**  
-**November 22, 2026**
+CP363: Database I  
+Professor: Haytham Qushtom
+
+Wilfrid Laurier University  
+November 22, 2026
 
 ---
 
 ## 1. Introduction
 
-The AI Prompt & Model Management System is a database application designed to manage AI prompts, models, conversations, messages, responses, and payments.
+This database supports a program that offers AI prompt and model management as a paid service.
 
-The purpose of Assignment 6 was to combine the database design and SQL work completed in Assignments 1–5 into a working application.
+Our database is called `ai_prompt_model_db`. The program allows access to models from different providers through the use of APIs. As is common in the industry, providers may charge on a per token-basis. That's why each model stores its input and output price per million tokens.
 
-Our application uses MySQL to store data and Python with Streamlit to provide a user interface. Users can view database records, run SQL queries, insert new records, update existing records, delete records, and execute stored procedures.
+Humans pay to use the service. That's why we store their payment methods and payments.
 
-The application demonstrates how database concepts such as normalization, primary keys, foreign keys, constraints, joins, views, and stored procedures work together in a practical system.
+Every AI reply is stored as a message, and the more elaborate details of the API call (like tokens, response time and cost) are saved in a response.
+
+Humans are able to save prompts to reuse at a later time, if they please. Every edit made to a prompt is kept as a new version.
+
+Finally, paying providers is out of scope for this intended database.
+
+For Assignment 6, we used Streamlit as an app connected to our `ai_prompt_model_db` database. This lets us run the queries developed in previous assignments and work with the database through an interface.
 
 ---
 
 ## 2. ER/EER Diagram – Assignment 1
 
-In Assignment 1, we developed an ER/EER diagram to represent the entities and relationships in our AI Prompt & Model Management System.
+The ER/EER model that was created in Assignment 1 was used to create relational tables through MySQL.
 
-The diagram includes entities such as HUMAN, PROVIDER, MODEL, PROMPT, PROMPT_VERSION, CONVERSATION, MESSAGE, RESPONSE, PAYMENT_METHOD, and PAYMENT.
+The diagram includes the entities HUMAN, PROVIDER, MODEL, PROMPT_CATEGORY, PROMPT, PROMPT_VERSION, CONVERSATION, MESSAGE, RESPONSE, PAYMENT_METHOD and PAYMENT.
 
-The diagram also shows the relationships between these entities and their cardinalities.
+The relationships show how the entities connect. For example, a provider can provide multiple models, a human can start multiple conversations, and a conversation can contain multiple messages.
 
-For example:
-
-- One provider can provide multiple models.
-- One human can create multiple prompts and conversations.
-- One conversation can contain multiple messages.
-- One payment method can be associated with multiple payments.
-- One prompt can have multiple versions.
-
-PROMPT_VERSION is a weak entity because it depends on PROMPT. It uses the combination of prompt_id and version_number as its primary key.
-
-The ER/EER diagram served as the foundation for creating the relational database schema.
+PROMPT_VERSION is a weak entity because each version belongs to a prompt. Its key includes the prompt ID and version number.
 
 ### ER/EER Diagram
 
@@ -53,356 +50,341 @@ The ER/EER diagram served as the foundation for creating the relational database
 
 ## 3. Relational Schema – Assignment 2
 
-In Assignment 2, we converted the ER/EER model into a relational database schema.
+The ER/EER model that was created in Assignment 1 was used to create relational tables through MySQL. The original design has been represented such that each entity is a table, and the relationships between the entities are implemented through foreign keys.
 
-Each major entity became a table, and relationships were implemented using primary keys and foreign keys.
+The final database contains tables for humans, providers, models, levels of effort, prompt categories, prompts, versions of prompts, conversations, messages, responses, payment methods and payments.
 
-Our database is named `ai_prompt_model_db`.
-
-The main tables include:
+The main tables are:
 
 | Table | Purpose |
 |---|---|
-| human | Stores user information |
-| provider | Stores AI provider information |
-| model | Stores AI models and pricing |
-| prompt_category | Organizes prompts into categories |
-| prompt | Stores saved prompts |
-| prompt_version | Stores different versions of prompts |
-| conversation | Stores user conversations |
-| message | Stores messages within conversations |
-| response | Stores AI response information |
-| payment_method | Stores user payment methods |
-| payment | Stores payment transactions |
+| human | Human accounts and information |
+| provider | AI providers |
+| model | Models offered by providers |
+| effort_level | Effort levels supported by models |
+| prompt_category | Categories for saved prompts |
+| prompt | Prompts saved by humans |
+| prompt_version | Versions of saved prompts |
+| conversation | Conversations started by humans |
+| message | Messages within conversations |
+| response | Details of AI responses |
+| payment_method | Payment methods belonging to humans |
+| payment | Payments made through payment methods |
 
-Primary keys uniquely identify records, while foreign keys connect related tables.
+### Referential Integrity
 
-For example, `model.provider_id` references `provider.provider_id`, and `conversation.human_id` references `human.human_id`.
+In our `ai_prompt_model_db`, MySQL rejects new or updated rows when their foreign key points to a missing parent. This way, no row can reference a parent that no longer exists or does not exist.
 
-Constraints such as NOT NULL, UNIQUE, CHECK, and FOREIGN KEY help prevent invalid data from being stored.
+Some examples from Assignment 2 are:
 
-The complete final database schema, including primary keys, foreign keys, constraints, and table definitions, is available in [db-build.sql](db-build.sql).
+- `model.provider_id` references `provider.provider_id`. Every model in our database belongs to a provider.
+- `effort_level.model_id` references `model.model_id`. Every effort level registered in our database belongs to a model.
+- `prompt.human_id` references `human.human_id`. Every prompt created belongs to a human.
+- `prompt_version.prompt_id` references `prompt.prompt_id`. Every prompt version belongs to a prompt.
+- `conversation.human_id` references `human.human_id`. Every conversation created belongs to a human.
+- `message.conversation_id` references `conversation.conversation_id`. Every message belongs to a conversation.
+- `response.message_id` references `message.message_id`. Every response references a message. Being a UNIQUE key, it prevents multiple responses for the same message.
+- `payment_method.human_id` references `human.human_id`. Every payment method used belongs to a human.
+- `payment.payment_method_id` references `payment_method.payment_method_id`. Every payment processed references a payment method.
+
+The complete final schema, including the table definitions and constraints, is in [db-build.sql](db-build.sql).
 
 ---
 
 ## 4. Database Construction and Sample Data – Assignment 3
 
-In Assignment 3, we created the database tables and inserted sample data using SQL.
+In Assignment 3, we used the relational schema to create and populate our database.
 
-This data was used to test database relationships and execute SQL queries.
+The database includes sample records for humans, providers, models, prompts, conversations, messages, responses and payments.
 
-The sample records include AI providers, models, humans, prompts, conversations, messages, responses, and payments.
+These records were used to run queries and test the relationships between the tables.
 
-Examples of conversations include SQL Assignment Help, Python Programming, Lecture Review, Budget Planning, Database Concepts, Java Debugging, and Exam Preparation.
+For Assignment 6, the database can be created and loaded using `db-build.sql`.
 
-These records represent realistic examples of how someone might use an AI prompt and model management application.
-
-The sample data also allows us to test joins, filtering, grouping, aggregations, and database constraints.
-
-For Assignment 6, the database build script creates and populates the database so that the application can be demonstrated.
+This script creates the `ai_prompt_model_db` database, its tables, views, functions, procedures, indexes and fills out sample data.
 
 ---
 
-## 5. Database Normalization – Assignment 4
+## 5. Normalization – Assignment 4
 
-In Assignment 4, we examined functional dependencies, candidate keys, and normal forms to evaluate the database design.
+In Assignment 4, we examined the functional dependencies and candidate keys of our tables to determine their normal forms.
 
-The goal of normalization was to reduce unnecessary duplication and prevent insertion, update, and deletion anomalies.
+For each table, we checked for partial dependencies, transitive dependencies and determinants.
 
-We evaluated the tables using normalization concepts including First Normal Form (1NF), Second Normal Form (2NF), Third Normal Form (3NF), and Boyce-Codd Normal Form (BCNF).
+For example, in our normalization work:
 
-Separating information into related tables helps maintain data consistency.
+### Model
 
-For example, provider information is stored separately from model information. A model references its provider through `provider_id` instead of repeating all provider details.
+`model(model_id, provider_id, name, version, context_window, released_on, input_price_per_million_tokens, output_price_per_million_tokens, status)`
 
-Similarly, prompt versions are stored separately from prompts, allowing multiple versions of the same prompt to be maintained.
+The candidate key is `model_id`.
 
-The normalization analysis from Assignment 4 provides the basis for checking the final database against the required 3NF/BCNF design.
+The `model` table is in 1NF because every attribute has a single value and `model` has a primary key. The multivalued `effort_level` attribute was moved to its own table.
+
+The `model` table is in 2NF because it is in 1NF and every non-key column depends on the whole of each candidate key.
+
+The `model` table is in 3NF because it is in 2NF with no transitive dependencies.
+
+The `model` table is in BCNF because every determinant in the table is a candidate key.
+
+Therefore, decomposition is not needed for `model`.
+
+### Effort Level
+
+`effort_level(model_id, effort_level)`
+
+The candidate key is `(model_id, effort_level)`.
+
+The `effort_level` table is in 1NF because every row has a single model and a single effort_level.
+
+The `effort_level` table is in 2NF because it is in 1NF and has no non-key attributes that could partially depend on the composite key.
+
+The `effort_level` table is in 3NF because it is in 2NF with no transitive dependencies.
+
+The `effort_level` table is in BCNF because its only determinant is the candidate key.
+
+Therefore, decomposition is not needed for `effort_level`.
+
+### Response
+
+`response(response_id, message_id, tokens_received, response_time_ms, cost, received_at, status)`
+
+The candidate keys are `response_id` and `message_id`.
+
+Since `message_id` is unique and not null, each `message_id` identifies one response.
+
+There are no partial dependencies as both candidate keys are single attributes.
+
+There are no transitive dependencies as non-key attributes don't determine another non-key attribute.
+
+The `response` table is in BCNF because every determinant in the table is a candidate key.
+
+Therefore, decomposition is not needed for `response`.
+
+Our complete normalization analysis is included in Assignment 4.
 
 ---
 
 ## 6. Advanced SQL – Assignment 5
 
-Assignment 5 introduced more advanced database operations.
+In Assignment 5, we developed more advanced SQL queries using the database from our previous assignments.
 
-Our work included advanced SQL queries, views, stored functions, stored procedures, and query performance analysis.
+Some of the queries included:
 
-The queries used techniques such as joins, subqueries, Common Table Expressions (CTEs), aggregation, set operations, and window functions.
+- Ranking AI models by average response time within each provider.
+- Active users with saved prompts and successful AI responses.
+- Models that are unused or only used in archived conversations.
+- Comparing prompt categories using the number of prompts, versions and average tokens.
 
-We also examined SQL query performance using EXPLAIN and indexes.
+For example, the query for ranking AI models uses `ROW_NUMBER()` with `PARTITION BY provider` and orders the models by average response time.
 
-The stored functions and procedures from Assignment 5 were incorporated into the final database build and application.
+Another query counts active prompts, successful responses and total AI cost for active users.
 
-For example, the `conversationCost` function calculates the cost associated with a conversation.
+Assignment 5 also included views, functions and procedures that were carried into the final application.
 
-These features allow the application to perform more advanced operations than simply displaying table records.
+The Procedures tab in Assignment 6 runs the three different procedures developed.
 
 ---
 
-## 7. Application Development – Assignment 6
+## 7. Application Functionality – Assignment 6
 
-The final application was developed using Python and Streamlit.
+We used Streamlit as an app connected to our `ai_prompt_model_db` database.
 
-Streamlit provides a web-based interface that communicates with the MySQL database.
+The application has three main tabs.
 
-The application includes three main tabs: Queries, Tables, and Procedures.
+### Queries
 
-### 7.1 Queries Tab
+The Queries tab runs all queries developed. Select one from the list and hit "Run".
 
-The Queries tab allows users to select and execute SQL queries developed during previous assignments.
-
-Users select a query from the available options and click Run to display the results.
-
-For example, the Active Models query displays active AI models and their providers.
+The results are displayed in the application.
 
 ![Active Models Query](references/active_models.png)
 
-### 7.2 Tables Tab
+### Tables
 
-The Tables tab allows users to select a database table and view its records.
-
-It also supports Create, Read, Update, and Delete (CRUD) operations.
+The Tables tab shows all rows from any table selected. One can also add, edit or delete rows.
 
 ![Human Table](references/human_table.png)
 
-### 7.3 Procedures Tab
+### Procedures
 
-The Procedures tab allows users to execute stored procedures.
-
-For example, the `getHumanReport` procedure retrieves conversation information for a selected human.
+The Procedures tab runs the three different procedures developed.
 
 ![Human Report Procedure](references/human_report.png)
 
 ---
 
-## 8. CRUD Operations and Data Consistency
+## 8. Adding, Editing and Deleting Records
 
-Our application supports the four main CRUD operations.
+The Tables tab lets us test database operations and see how the constraints work.
 
-### 8.1 Create
+### Adding Values to a Table
 
-Users can insert new records through the application.
-
-When a user enters invalid information, the database may reject the insertion because of its constraints.
-
-The following screenshot demonstrates an unsuccessful insertion.
+Adding a value without a default constraint results in an error:
 
 ![Invalid Insert](references/adding_human_wrong.png)
 
-When valid information is entered, the record can be added successfully.
+Otherwise, it goes through:
 
 ![Successful Insert](references/adding_human.png)
 
-The updated table shows the inserted record.
+Final table after adding a test human:
 
 ![Human After Insertion](references/human_after_insertion.png)
 
-### 8.2 Read
+### Deleting Values
 
-Users can view records from the database using the Tables tab.
-
-The application also allows users to retrieve information through SQL queries and views.
-
-### 8.3 Update
-
-Users can modify existing records through the application.
-
-The following screenshots show a record before and after an update.
-
-**Before:**
-
-![Before Update](references/human_before_change.png)
-
-**After:**
-
-![After Update](references/human_after_change.png)
-
-### 8.4 Delete
-
-Users can delete records when doing so does not violate database constraints.
-
-For example, deleting a human record that is referenced by another table may fail because of foreign key constraints.
+To delete an entry that's still referenced fails per constraints:
 
 ![Invalid Delete](references/deleting_human_wrong.png)
 
-Deleting a record without conflicting references can succeed.
+But, when deleting one without references:
 
 ![Successful Delete](references/deleting_human.png)
 
-These examples demonstrate how database constraints help maintain referential integrity and prevent inconsistent data.
+### Editing Values
+
+To edit an entry:
+
+Original:
+
+![Before Update](references/human_before_change.png)
+
+Edited:
+
+![After Update](references/human_after_change.png)
+
+These examples show that the database constraints are still being enforced when we use the Streamlit application.
 
 ---
 
-## 9. Database Views and Stored Functions
+## 9. Views and Functions
 
-The application also supports database views and stored functions.
+Our application also includes the views and functions developed in the previous assignments.
 
-Views provide predefined SQL results and can simplify the retrieval of information from multiple tables.
-
-For example, the billing view displays billing-related information.
+### Views
 
 ![Billing View](references/billing_view.png)
 
-Stored functions perform calculations using database values.
-
-The `conversationCost` function calculates the cost associated with a conversation.
+### Conversation Cost
 
 ![Conversation Cost](references/conversation_cost.png)
 
-These features demonstrate how SQL can be used to perform more complex database operations.
+The conversation cost function is used to calculate costs using information stored in the database.
 
 ---
 
-## 10. Relational Algebra and Query Optimization
+## 10. Relational Algebra and Optimization
 
-For Assignment 6, the SQL queries used by the application were also represented using relational algebra.
-
-The relational algebra documentation includes:
-
-1. The original SQL query.
-2. The original relational algebra expression.
-3. An optimized relational algebra expression.
-4. An explanation of the optimization technique.
-
-Optimization techniques include applying selections earlier, projecting only necessary columns, and reducing unnecessary intermediate results.
-
-The relational algebra work is documented separately in:
+The relational algebra and optimization work for Assignment 6 is in a separate file.
 
 [Relational Algebra & Optimization](Sehaj.relational-algebra-optimization.md)
 
-This file provides the detailed expressions and explanations for the application's SQL queries.
+This file documents the SQL queries in `gui/queries.py` and the views selected by `gui/views.py`.
+
+For each query, we included the original SQL query, original relational algebra, optimized relational algebra and an optimization explanation.
+
+For example, the Active Models query joins the `model` and `provider` tables and filters records where both are active.
+
+The optimized expression applies selection to each table before joining them. This reduces the number of rows involved in the join and can improve query performance.
+
+The optimized expressions are conceptual improvements, not measured execution-plan results.
 
 ---
 
-## 11. Database Integration and Data Consistency
+## 11. Database Integration and Consistency
 
-The application connects to the MySQL database and allows users to interact with stored records.
+The Streamlit app connects to the MySQL database and runs queries against `ai_prompt_model_db`.
 
-The database uses primary keys, foreign keys, and other constraints to help maintain consistency.
+The database connection and SQL execution are handled in `gui/db.py`.
 
-The application demonstrates that valid database operations can succeed while operations that violate constraints may be rejected.
+The Tables tab lets us add, edit and delete records, while the Queries tab runs the queries developed in the previous assignments.
 
-The database integration and consistency documentation is available in:
+The tests in Section 8 show that the database rejects operations that break its constraints.
+
+Our additional work on database integration and consistency is documented in:
 
 [Database Integration & Data Consistency](Sehaj.database-integration-consistency.md)
 
-The database design is based on the earlier assignments, and the final implementation is provided in `db-build.sql`.
-
 ---
 
-## 12. Application Files and Code Structure
+## 12. Application Files
 
-The Assignment 6 folder contains the database build script, application source code, screenshots, and documentation.
+The Assignment 6 folder contains the following files:
 
-The main application files are:
-
-| File | Purpose |
+| File | Description |
 |---|---|
-| db-build.sql | Creates and populates the database |
-| gui/db.py | Handles database connections and SQL execution |
-| gui/main.py | Runs the Streamlit application |
-| gui/queries.py | Contains application SQL queries |
-| gui/views.py | Contains database views |
-| gui/tables_edit.py | Handles adding, editing, and deleting records |
-| gui/requirements.txt | Lists required Python packages |
+| `db-build.sql` | Creates the database, tables, views, functions, procedures, indexes and sample data |
+| `gui/db.py` | Database connection and SQL execution file |
+| `gui/main.py` | Streamlit app |
+| `gui/queries.py` | All queries developed |
+| `gui/views.py` | All views developed |
+| `gui/tables_edit.py` | Helper/functions for adding, editing and deleting rows from the database |
+| `gui/requirements.txt` | Required dependencies and libraries |
 
-The application separates database connections, queries, and table editing into different files.
-
-This organization makes the code easier to read, understand, and maintain.
+The `references` folder contains the screenshots used to demonstrate the application.
 
 ---
 
-## 13. Instructions for Running the Application
+## 13. Running the Application
 
-### Step 1: Install Requirements
+### Loading the Database
 
-Make sure MySQL and Python are installed on the computer.
-
-### Step 2: Create and Load the Database
-
-Open a terminal and navigate to the `assignment-6` folder.
-
-Make sure the `db-build.sql` file is inside this folder.
-
-Run the following command:
+From the `assignment-6` folder, run the script below to load our database:
 
 ```bash
 mysql -u root -p < db-build.sql
 ```
 
-Enter the MySQL root password when prompted.
+You will be prompted to enter a password for root.
 
-This script creates the database and loads the required tables, data, and database objects.
+### Setting Up Python
 
-### Step 3: Set Up Python
-
-From the `assignment-6` folder, navigate to the GUI folder:
+From the `assignment-6` folder, go into the GUI folder:
 
 ```bash
 cd gui
 ```
 
-Create a Python virtual environment:
+Create and activate the virtual environment and install the required packages:
 
 ```bash
 python3 -m venv .venv
-```
-
-Activate the environment on macOS or Linux:
-
-```bash
 source .venv/bin/activate
-```
-
-Install the required packages:
-
-```bash
 pip install -r requirements.txt
 ```
 
-### Step 4: Run the Application
+### Starting the AI Prompt Model Database App
 
-Start Streamlit:
+From the GUI folder with the virtual environment activated, run:
 
 ```bash
 streamlit run main.py
 ```
 
-The application will open in a web browser at:
+The AI Prompt Model Database app will run in your browser, listening at port 8501:
 
-`http://localhost:8501`
+http://localhost:8501
 
-If the MySQL root account requires a password, the application will prompt the user to enter it.
+To stop it, press `Ctrl + C`.
 
-### Step 5: Test the Application
-
-Once the application is running, users can:
-
-- Select and execute SQL queries.
-- View database tables.
-- Insert new records.
-- Update existing records.
-- Delete records.
-- Execute stored procedures.
-
-To stop the application, press Ctrl + C in the terminal.
+Please note that the database connection uses root with no password by default. If your MySQL root account has a password, then the app will ask you to enter it.
 
 ---
 
-## 14. Design Experience and Conclusion
+## 14. Conclusion
 
-This project allowed us to apply the database concepts learned throughout CP363 to a working application.
+For this project, we started with our ER/EER diagram, created the relational schema and loaded the database with sample data.
 
-Starting with the ER/EER model in Assignment 1, we developed a relational schema, created tables, inserted sample data, examined normalization, and implemented advanced SQL features.
+We then worked with functional dependencies, normalization, SQL queries, views, functions and procedures in the following assignments.
 
-Assignment 6 brought these components together through a Streamlit application connected to MySQL.
+For Assignment 6, we used Streamlit to connect the application to the database. We can run queries, view tables, add or edit records, delete records and execute procedures.
 
-One important part of the project was understanding how database constraints affect application operations. Testing insertions, updates, and deletions demonstrated how primary keys, foreign keys, and other constraints help maintain data consistency.
+The screenshots show the application working and also show what happens when a database constraint is violated.
 
-We also gained experience organizing SQL and Python code into separate files and creating an interface that allows users to interact with a relational database.
-
-Overall, the project helped us understand how database design, SQL, normalization, and application development work together to create a functional database management system.
+The final database build script and the GUI files are included in the Assignment 6 folder, along with the relational algebra and database integration documentation.
 
 ---
+
 
 
