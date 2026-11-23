@@ -63,13 +63,8 @@ ORDER BY m.output_price_per_million_tokens;
 
 ### Optimization Explanation
 
-The original expression joins the model and provider tables before filtering active records.
+We filtered for only active rows with respect to the model and provider columns before doing the joins. The final output will not be affected.
 
-The optimized expression applies selection to each table before joining them. This reduces the number of rows involved in the join and can improve query performance.
-
-Both expressions return the same records.
-
-The SQL query sorts the results by output price in ascending order. Basic relational algebra does not include an ORDER BY operator.
 
 ---
 
@@ -122,13 +117,7 @@ GROUP BY p.name;
 
 ### Optimization Explanation
 
-The original expression joins the provider and model tables before grouping the results.
-
-The optimized expression selects only the required columns from both tables before joining them. This reduces the amount of unnecessary data processed.
-
-The grouping operation then counts the models and calculates the average input and output prices for each provider.
-
-Both expressions produce the same grouped results.
+Like the previous queries, we have chosen only those fields that we need from the provider and model tables and then performed the join operation followed by the group by and aggregation operation to find out the counts and average prices of models by providers.
 
 ---
 
@@ -179,13 +168,8 @@ GROUP BY
 
 ### Optimization Explanation
 
-The original expression performs a left join between prompt categories and prompts before grouping the results.
+Like above queries, we chose only those fields that are necessary from the prompt category and prompts table before joining them.
 
-The optimized expression projects only the required columns before performing the join.
-
-This reduces the number of columns processed while keeping all categories, including those without prompts.
-
-Both expressions count the number of prompts in each category.
 
 ---
 
@@ -235,13 +219,7 @@ GROUP BY
 
 ### Optimization Explanation
 
-The original expression groups all payment records by currency and status.
-
-The optimized expression first projects only the columns needed for grouping and calculations.
-
-This removes unnecessary attributes before calculating the payment count and total amount.
-
-Both expressions return the same payment totals for each currency and status.
+We limited the selection to just those fields relating to payments prior to applying the group by. The query therefore continues to return the count and sum of payments per currency and payment status.
 
 ---
 
@@ -333,15 +311,7 @@ FailedPayments =
 
 ### Optimization Explanation
 
-The original expression joins the payment, payment method, and human tables before filtering failed payments and checking the latest payment date.
-
-The optimized expression first identifies the latest payment date for each payment method and filters failed payments.
-
-It then joins the remaining records with the payment method and human tables.
-
-This can reduce the number of rows processed during the later joins. Payments tied for the latest date are retained.
-
-The SQL query sorts the results by total amount in descending order. Basic relational algebra does not include an ORDER BY operator.
+In this case we determined the most recent payment date associated with each payment_method, and restricted the set of failed payments accordingly. We could then join the remainder of the query to payment_method and human, reducing the rows affected. Note that we preserve any ties on the 'most recent' payment date.
 
 ---
 
@@ -388,17 +358,9 @@ ORDER BY first_name ASC;
 )
 ```
 
-### Optimization Explanation
+### Optimization Explanation 
 
-The original expression filters active humans and then selects the required columns.
-
-The optimized expression projects only the five required columns before filtering.
-
-This can reduce the amount of unnecessary data processed.
-
-Both expressions return the same records.
-
-The SQL query sorts the results by first name in ascending order.
+At last, we simply made sure to select the necessary fields only from the human table while determining the active humans. Unnecessary fields are eliminated and we keep the same number of records as before. 
 
 ---
 
@@ -448,15 +410,7 @@ ORDER BY c.created_at DESC;
 
 ### Optimization Explanation
 
-The original expression joins the human and conversation tables before selecting the required columns.
-
-The optimized expression projects only the necessary columns from both tables before joining them.
-
-This reduces the amount of unnecessary data processed during the join.
-
-Both expressions return the same records.
-
-The SQL query sorts the results by creation date in descending order.
+In this case, we restricted our selection to the required fields in the human and conversation tables before joining them. We again decrease the number of rows but not the result of the query.
 
 ---
 
@@ -505,18 +459,9 @@ ORDER BY total_conversations DESC;
     (π conversation_id, human_id (conversation)) c
 )
 ```
-
 ### Optimization Explanation
 
-The original expression performs a left join between humans and conversations before grouping the results.
-
-The optimized expression projects only the required columns before performing the join.
-
-This reduces unnecessary data while keeping humans who have no conversations.
-
-Both expressions calculate the number of conversations for each human.
-
-The SQL query sorts the results by total conversations in descending order.
+In this case, we select the required fields from the two tables prior to left joining and grouping the result. As such, the query will also provide the result for any humans who do not have a conversation with them.
 
 ---
 
@@ -598,18 +543,9 @@ MultiplePrompts =
     MultiplePrompts
 )
 ```
-
 ### Optimization Explanation
 
-The original expression counts prompts for each human and identifies those with more than one prompt.
-
-The optimized expression first selects only the required columns from the prompt table before counting.
-
-It also reduces the human table to the necessary columns before matching the results.
-
-This reduces unnecessary data processing while returning the same humans.
-
-The SQL query sorts the results by first name in ascending order.
+We select the required fields from the prompt and human tables, apply the group by and join operation and then identify the required humans. The functionality of the query is unaltered.
 
 ---
 
@@ -686,20 +622,9 @@ LatestDates
     (π conversation_id, title (conversation)) c
 )
 ```
+### Optimization Explanations
 
-### Optimization Explanation
-
-The original expression joins messages with conversations and then identifies the latest message for each conversation.
-
-The optimized expression first calculates the latest message date for each conversation.
-
-It then matches those messages before joining with the conversation table.
-
-This can reduce the number of records processed during the final join.
-
-Both expressions return the latest messages, including multiple messages if they share the same latest timestamp.
-
-The SQL query sorts the results by message date in descending order.
+Again, we went through the query step by step, identifying the most recent message date for each conversation. It was possible for us to join both the messages tables with the conversation table. This reduced the number of rows needed in the last join.
 
 ---
 
