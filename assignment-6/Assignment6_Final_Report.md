@@ -179,7 +179,7 @@ For instance, when we query to rank AI models, we use `ROW_NUMBER()`, which is p
 
 The next query will provide you with the number of active prompt requests that have been made, the number of successful responses provided to those requests, and the total cost incurred by each of the active users for use of our AI services.
 
-The fifth assignment also included views, functions and procedures that I used when developing the final product.
+The fifth assignment also included views, functions and procedures that we used when developing the final product.
 
 The "Procedures" tab in the sixth assignment runs the three different procedures which were developed during the fifth assignment.
 
