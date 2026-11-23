@@ -742,17 +742,7 @@ OtherAverage =
 
 ### Optimization Explanation
 
-The original expression compares each response with the average cost of responses from other conversations.
-
-The optimized expression first calculates response totals and counts for each conversation.
-
-It then uses the overall totals to calculate the average cost of responses outside each conversation.
-
-This avoids repeatedly calculating the same average using a correlated subquery.
-
-Both expressions return responses costing more than the average of other conversations.
-
-The SQL sorts results by response cost in descending order.
+By using grouping and aggregate functions, we calculated the sum of the cost and the number of responses per conversation. Afterward, we compared the response cost to the average cost per conversation. It helped us avoid computing the same values for every row.
 
 ---
 
@@ -880,17 +870,7 @@ TotalCost =
 
 ### Optimization Explanation
 
-The original expression joins four tables before filtering successful responses.
-
-The optimized expression filters successful responses first and projects only the required columns.
-
-This reduces the data processed during the joins.
-
-The grouping operation calculates response counts, total costs, and average latency.
-
-The ranking and percentage calculations are performed after grouping.
-
-Both expressions produce the same provider statistics.
+The optimization includes filtering successful responses before joining the provider, model, message, and response tables. Additionally, we selected only necessary columns for our computation. The query computes successful responses, total cost, average latency, and provider ranking.
 
 ---
 
@@ -1001,17 +981,7 @@ PaidHumans − FailedHumans
 
 ### Optimization Explanation
 
-The original expression checks whether each human has a paid payment and no failed payments.
-
-The optimized expression first filters the payment table by status.
-
-It then identifies humans with paid payments and removes humans with failed payments using set difference.
-
-This reduces unnecessary comparisons.
-
-Both expressions return humans who have at least one paid payment and no failed payments.
-
-The SQL sorts the results by human ID.
+Firstly, we filtered payments by their status, after that matched humans with paid payments and used set difference to find humans with only paid and no failed payments. It helps to get the same results without repeating the check for every human.
 
 ---
 
@@ -1135,17 +1105,7 @@ CategoryMetrics =
 
 ### Optimization Explanation
 
-The original expression joins prompts with their versions and calculates token totals.
-
-It then groups the results by category and compares each category's average with the overall average.
-
-The optimized expression projects only the required columns before joining the tables.
-
-This reduces unnecessary data processing during grouping and aggregation.
-
-Both expressions return categories whose average token count is above the overall average.
-
-The SQL sorts results by average version tokens in descending order.
+Before performing the join operation, we selected only necessary columns from the prompt and prompt version tables. Then, by using grouping and aggregate functions, we made a comparison between category tokens usage and the general average.
 
 ---
 
@@ -1284,17 +1244,7 @@ RankedPerformance =
 
 ### Optimization Explanation
 
-The original expression joins models, messages, and responses before filtering successful responses.
-
-The optimized expression filters successful responses first and projects only the necessary columns.
-
-This reduces the amount of data processed during the joins.
-
-The grouping operation calculates response counts and average latency for each model.
-
-The window operations then calculate provider averages and model speed positions.
-
-Both expressions return the same model performance information.
+First, we filtered successful responses and selected the columns. After that, we performed the join of tables and made the calculation of the response counts, average latency, provider averages, and model ranking.
 
 ---
 
@@ -1422,19 +1372,8 @@ Results =
 )
 ```
 
-### Optimization Explanation
-
-The original expression joins four tables before filtering AI messages, successful responses, and humans with active prompts.
-
-The optimized expression applies these filters before performing the joins.
-
-It also projects only the required columns.
-
-This reduces the number of rows and columns processed.
-
-Both expressions calculate the same conversation counts, successful response counts, and total AI costs.
-
-The SQL sorts results by total AI cost in descending order.
+### Explanation for Optimization
+The conditions of AI messages, successful replies, and prompts were set before combining the tables. The selection of required columns was done. This will reduce the amount of data used to determine the number of conversations, successful replies, and AI cost.
 
 ---
 
@@ -1572,19 +1511,7 @@ Result =
 
 ### Optimization Explanation
 
-The original expression uses EXISTS and NOT EXISTS to identify unused models and models used only in archived conversations.
-
-The optimized expression first identifies used models and models appearing in non-archived conversations.
-
-It then uses set difference to determine the two categories.
-
-This reduces repeated existence checks.
-
-Both expressions return the same classifications.
-
-UNION ALL combines the results without removing duplicates.
-
-The SQL sorts results by model ID.
+First, we identified the models that were used and the models that are used in conversations which are not archived. Second, we identified the unused models and the models used only in archived conversations by using set difference.
 
 ---
 
@@ -1751,19 +1678,7 @@ Combined =
 
 ### Optimization Explanation
 
-The original expression calculates payment totals and usage statistics before joining them with humans.
-
-The optimized expression filters paid payments and successful responses early.
-
-It also projects only the required columns before joining.
-
-This reduces unnecessary data processing.
-
-The left joins preserve humans with payment or usage information even if the other information is missing.
-
-Both expressions calculate the same revenue and usage statistics.
-
-The SQL sorts results by paid amount in descending order, followed by human ID.
+First, we have filtered the paid payments and successful responses. Second, we have chosen the required columns to use in the left joins which help us to include all humans even if some payment or usage information is missing.
 
 ---
 
@@ -1807,15 +1722,7 @@ ORDER BY
 
 ### Optimization Explanation
 
-The original expression reads the conversation table and calculates the cost for each conversation using the conversationCost function.
-
-The optimized expression first projects only the conversation ID and title.
-
-This removes unnecessary columns before applying the function.
-
-Both expressions calculate the same conversation costs.
-
-The SQL sorts the results by cost in descending order.
+First, we have selected the required columns conversation ID and title. Second, we have used the function conversationCost. This optimization helped to avoid unnecessary columns while calculating the cost of the conversation.
 
 ---
 
@@ -1860,13 +1767,7 @@ FROM payment_method;
 
 ### Optimization Explanation
 
-The original expression reads the payment method table and checks the card status using the checkCCStatus function.
-
-The optimized expression first selects only the columns needed for the output and function.
-
-This reduces unnecessary attributes processed.
-
-Both expressions return the same payment method details and card statuses.
+Here we selected only the necessary columns that are required to show the result of payment method and checkCCStatus function. This optimization helps avoid unnecessary columns.
 
 ---
 
@@ -1933,17 +1834,7 @@ ORDER BY
 
 ### Optimization Explanation
 
-The original expression joins the response, message, and model tables before calculating tokens per second.
-
-The optimized expression projects only the necessary columns from each table before joining.
-
-This reduces unnecessary data processed during the joins.
-
-The totalTokensPerSecond function then calculates the response speed.
-
-Both expressions return the same results.
-
-The SQL sorts results by tokens per second in descending order.
+First, we have selected the required columns from the response, message, and model tables before joining them. Second, we calculated the response speed by the totalTokensPerSecond function. This optimizes the query since it avoids unnecessary calculations.
 
 ---
 
