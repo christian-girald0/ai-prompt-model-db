@@ -105,86 +105,87 @@ This script creates the `ai_prompt_model_db` database, its tables, views, functi
 
 ---
 
+
 ## 5. Normalization – Assignment 4
 
-In Assignment 4, we examined the functional dependencies and candidate keys of our tables to determine their normal forms.
+In assignment four, we identified the functional dependencies and candidate keys for each of our tables to identify their normal forms. We analyzed each table for partial dependencies, transitive dependencies, and determinants.
 
-For each table, we checked for partial dependencies, transitive dependencies and determinants.
-
-For example, in our normalization work:
+In our normalization work, we looked at the following tables as examples:
 
 ### Model
 
 `model(model_id, provider_id, name, version, context_window, released_on, input_price_per_million_tokens, output_price_per_million_tokens, status)`
 
-The candidate key is `model_id`.
+The candidate key for this table is `model_id`.
 
-The `model` table is in 1NF because every attribute has a single value and `model` has a primary key. The multivalued `effort_level` attribute was moved to its own table.
+This table is in 1NF since every attribute has only one value and `model` has a primary key. The multivalued `effort_level` attribute was moved into its own table.
 
-The `model` table is in 2NF because it is in 1NF and every non-key column depends on the whole of each candidate key.
+This table is in 2NF since it is in 1NF and all non-key columns depend entirely upon each candidate key.
 
-The `model` table is in 3NF because it is in 2NF with no transitive dependencies.
+This table is in 3NF since it is in 2NF and does not contain any transitive dependencies.
 
-The `model` table is in BCNF because every determinant in the table is a candidate key.
+This table is in BCNF since every determinant in this table is a candidate key.
 
-Therefore, decomposition is not needed for `model`.
+Therefore, decomposition is not necessary for this table.
 
 ### Effort Level
 
 `effort_level(model_id, effort_level)`
 
-The candidate key is `(model_id, effort_level)`.
+The candidate key for this table is `(model_id, effort_level)`.
 
-The `effort_level` table is in 1NF because every row has a single model and a single effort_level.
+This table is in 1NF since every row contains only one model and one `effort_level`.
 
-The `effort_level` table is in 2NF because it is in 1NF and has no non-key attributes that could partially depend on the composite key.
+This table is in 2NF since it is in 1NF and does not contain any non-key columns that could be partially dependent upon the composite key.
 
-The `effort_level` table is in 3NF because it is in 2NF with no transitive dependencies.
+This table is in 3NF since it is in 2NF and does not contain any transitive dependencies.
 
-The `effort_level` table is in BCNF because its only determinant is the candidate key.
+This table is in BCNF since its only determinant is its candidate key.
 
-Therefore, decomposition is not needed for `effort_level`.
+Therefore, decomposition is not necessary for this table.
 
 ### Response
 
 `response(response_id, message_id, tokens_received, response_time_ms, cost, received_at, status)`
 
-The candidate keys are `response_id` and `message_id`.
+The candidate keys for this table are `response_id` and `message_id`.
 
-Since `message_id` is unique and not null, each `message_id` identifies one response.
+Since `message_id` is unique and cannot contain null values, every `message_id` represents a single response.
 
-There are no partial dependencies as both candidate keys are single attributes.
+Since both candidate keys consist of single attributes, there are no partial dependencies present in this table.
 
-There are no transitive dependencies as non-key attributes don't determine another non-key attribute.
+Since no non-key attribute determines another non-key attribute in this table, there are no transitive dependencies present in this table.
 
-The `response` table is in BCNF because every determinant in the table is a candidate key.
+This table is in BCNF since every determinant in this table is a candidate key.
 
-Therefore, decomposition is not needed for `response`.
+Therefore, decomposition is not necessary for this table.
 
-Our complete normalization analysis is included in Assignment 4.
+Our full normalization analysis was documented in assignment four.
 
 ---
 
 ## 6. Advanced SQL – Assignment 5
 
-In Assignment 5, we developed more advanced SQL queries using the database from our previous assignments.
+In assignment five, we created more complicated SQL queries based on the database that was used in previous assignments.
 
-Some of the queries included:
+Examples of these queries include:
 
-- Ranking AI models by average response time within each provider.
-- Active users with saved prompts and successful AI responses.
-- Models that are unused or only used in archived conversations.
-- Comparing prompt categories using the number of prompts, versions and average tokens.
+- Ranking AI models based on average response time per provider.
+- Identifying active users with saved prompts and successful responses from AI.
+- Identifying unused or rarely used AI models in archived conversations.
+- Compare prompt categories by the total number of prompts, different versions, and the average number of tokens in each prompt.
 
-For example, the query for ranking AI models uses `ROW_NUMBER()` with `PARTITION BY provider` and orders the models by average response time.
+For instance, when we query to rank AI models, we use `ROW_NUMBER()`, which is partitioned on each model's provider and then ordered by the model's average response time.
 
-Another query counts active prompts, successful responses and total AI cost for active users.
+The next query will provide you with the number of active prompt requests that have been made, the number of successful responses provided to those requests, and the total cost incurred by each of the active users for use of our AI services.
 
-Assignment 5 also included views, functions and procedures that were carried into the final application.
+The fifth assignment also included views, functions and procedures that I used when developing the final product.
 
-The Procedures tab in Assignment 6 runs the three different procedures developed.
+The "Procedures" tab in the sixth assignment runs the three different procedures which were developed during the fifth assignment.
 
 ---
+
+
 
 ## 7. Application Functionality – Assignment 6
 
@@ -294,19 +295,20 @@ The optimized expressions are conceptual improvements, not measured execution-pl
 
 ## 11. Database Integration and Consistency
 
-The Streamlit app connects to the MySQL database and runs queries against `ai_prompt_model_db`.
+The Streamlit application connects to the MySQL database and executes queries against `ai_prompt_model_db`.
 
-The database connection and SQL execution are handled in `gui/db.py`.
+Database connection and SQL execution are handled in `gui/db.py`.
 
-The Tables tab lets us add, edit and delete records, while the Queries tab runs the queries developed in the previous assignments.
+The Tables tab allows us to add, edit, and delete records, while the Queries tab executes the queries that were developed in previous assignments.
 
-The tests in Section 8 show that the database rejects operations that break its constraints.
+Tests in Section 8 demonstrate that the database prevents operations that violate its constraints.
 
-Our additional work on database integration and consistency is documented in:
+Our additional work related to integrating databases and maintaining consistency is documented in:
 
 [Database Integration & Data Consistency](Sehaj.database-integration-consistency.md)
 
 ---
+
 
 ## 12. Application Files
 
@@ -372,19 +374,21 @@ Please note that the database connection uses root with no password by default. 
 
 ---
 
+
 ## 14. Conclusion
 
-For this project, we started with our ER/EER diagram, created the relational schema and loaded the database with sample data.
+Our first task was to create an ER/EER diagram, which we then used to develop the Relational Schema for the project. Next, we loaded the database with some example data.
 
-We then worked with functional dependencies, normalization, SQL queries, views, functions and procedures in the following assignments.
+We then moved on to working with functional dependencies, normalization, SQL queries, views, functions, and procedures in later assignments.
 
-For Assignment 6, we used Streamlit to connect the application to the database. We can run queries, view tables, add or edit records, delete records and execute procedures.
+We used Streamlit to connect the app with the database in assignment six.
 
-The screenshots show the application working and also show what happens when a database constraint is violated.
+We have the ability to run queries, see tables, insert/modify/remove rows from those tables and run procedures.
 
-The final database build script and the GUI files are included in the Assignment 6 folder, along with the relational algebra and database integration documentation.
+The screenshots provide an example of how the application functions correctly, as well as how a user can see when there has been a violation of a constraint set up in the database.
 
----
+The final database construction script(s), as well as the GUI files, are provided in Assignment Six. In addition, there is a relational algebra document and a database integration document.
+
 
 
 
