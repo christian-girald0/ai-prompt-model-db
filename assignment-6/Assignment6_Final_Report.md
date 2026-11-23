@@ -53,7 +53,7 @@ The Queries tab allows users to select and execute SQL queries developed in prev
 
 The results are displayed directly in the application.
 
-![Active Models Query](references/active_models.png)
+![AI Prompt & Model Management System ER/EER Diagram](references/er-diagram.png)
 
 ### Tables
 
