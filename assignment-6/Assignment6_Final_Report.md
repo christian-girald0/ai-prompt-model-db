@@ -81,7 +81,7 @@ For example, `model.provider_id` references `provider.provider_id`, and `convers
 
 Constraints such as NOT NULL, UNIQUE, CHECK, and FOREIGN KEY help prevent invalid data from being stored.
 
-The final database schema is implemented in `db-build.sql`, which is included in the Assignment 6 folder.
+The complete final database schema, including primary keys, foreign keys, constraints, and table definitions, is available in [db-build.sql](db-build.sql).
 
 ---
 
@@ -320,9 +320,11 @@ Make sure MySQL and Python are installed on the computer.
 
 ### Step 2: Create and Load the Database
 
-Open a terminal in the `assignment-6` folder.
+Open a terminal and navigate to the `assignment-6` folder.
 
-Run the database build script using MySQL:
+Make sure the `db-build.sql` file is inside this folder.
+
+Run the following command:
 
 ```bash
 mysql -u root -p < db-build.sql
@@ -334,7 +336,7 @@ This script creates the database and loads the required tables, data, and databa
 
 ### Step 3: Set Up Python
 
-Navigate to the GUI folder:
+From the `assignment-6` folder, navigate to the GUI folder:
 
 ```bash
 cd gui
