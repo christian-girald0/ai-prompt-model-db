@@ -6,151 +6,89 @@
 
 ## 1. Database Integration
 
-Our application uses MySQL to store and manage data for the AI Prompt & Model Management System.
+Our first task was to create an ER/EER diagram, which we used to develop the relational schema. We then created the tables in MySQL and loaded the database with example data. Each entity was represented by a table, and foreign keys were used to connect related tables.
 
-The application was developed using Python and Streamlit. It connects to the `ai_prompt_model_db` database.
+For Assignment 6, we used Streamlit to connect our application to `ai_prompt_model_db`. Through the application, we can view tables, run SQL queries, change records, and execute procedures.
 
-The main files used for database integration are:
+The files used to connect the application and database are:
 
 - `db-build.sql` – Creates the database, tables, views, functions, procedures, indexes, and sample data.
-- `gui/db.py` – Handles the database connection and SQL execution.
+- `gui/db.py` – Handles the database connection and runs SQL statements.
 - `gui/main.py` – Runs the Streamlit application.
-- `gui/queries.py` – Contains the SQL queries used by the application.
-- `gui/views.py` – Contains the database views.
-- `gui/tables_edit.py` – Contains functions for adding, editing, and deleting records.
+- `gui/queries.py` – Contains the SQL queries used in the application.
+- `gui/views.py` – Contains the views used in the application.
+- `gui/tables_edit.py` – Contains the functions for adding, editing, and deleting records.
 
-These files allow the user interface to communicate with the database and display the results.
+## 2. Adding, Viewing, Editing and Deleting Records
 
-## 2. CRUD Operations
+The Tables tab displays the records from whichever table we select. It also allows us to add, edit, and delete records.
 
-Our application supports the four main database operations: Create, Read, Update, and Delete.
+### Adding Records
 
-### Create
+We tested adding a new human to the database. When required information was missing, the database returned an error. When the information was entered correctly, the record was added and appeared in the table.
 
-Users can add new records to database tables through the application.
+### Viewing Records
 
-The database checks whether the entered values satisfy the table constraints before accepting them.
+We can select a table to see its records. The Queries tab also lets us choose a SQL query and press **Run** to display its results.
 
-### Read
+### Editing Records
 
-Users can select a table and view its records.
+We tested editing an existing human record. The screenshots show the information before and after the change.
 
-The application also allows users to execute SQL queries and display the results.
+### Deleting Records
 
-### Update
+We also tested deleting records. When a human was still referenced by another table, the database did not allow the deletion. When the record was not referenced, it could be deleted.
 
-Users can edit existing records through the application.
+## 3. Normalization
 
-The updated values are stored in the database when the operation succeeds.
+In Assignment 4, we identified functional dependencies and candidate keys to determine the normal forms of our tables. We checked for partial dependencies, transitive dependencies, and determinants.
 
-### Delete
+Some of the tables we examined were `model`, `effort_level`, and `response`. We documented the normalization steps in Assignment 4 and continued using this relational design in the final application.
 
-Users can delete records when doing so does not violate database constraints.
+## 4. Primary Keys, Foreign Keys and Referential Integrity
 
-For example, deleting a human record that is still referenced by another table can fail because of foreign key constraints.
+Primary keys identify individual records, while foreign keys connect records in different tables. In our database, MySQL rejects new or updated rows when a foreign key refers to a parent record that does not exist.
 
-## 3. Database Normalization
+Examples of the relationships we created include:
 
-Our database design follows the normalization work completed in Assignment 4.
-
-Normalization helps reduce unnecessary duplication and prevents data inconsistencies.
-
-The design uses separate tables for different entities, including:
-
-- `human`
-- `provider`
-- `model`
-- `prompt`
-- `prompt_category`
-- `prompt_version`
-- `conversation`
-- `message`
-- `response`
-- `payment`
-- `payment_method`
-
-These tables represent different parts of the AI Prompt & Model Management System.
-
-Assignment 4 documents the functional dependencies, candidate keys, and normal forms used to evaluate the database design.
-
-The final database should be checked against that work to confirm that it continues to satisfy the required 3NF/BCNF design.
-
-## 4. Primary Keys and Foreign Keys
-
-Primary keys uniquely identify records in a table.
-
-Foreign keys connect related tables and help maintain referential integrity.
-
-Examples of relationships in our database include:
-
-- A model belongs to a provider.
-- A conversation belongs to a human.
-- A message belongs to a conversation.
-- A response is associated with a message.
-- A payment is associated with a payment method.
-- A prompt version belongs to a prompt.
-
-These relationships allow data to be stored in separate tables while maintaining connections between records.
+- `model.provider_id` references `provider.provider_id`, so each model belongs to a provider.
+- `effort_level.model_id` references `model.model_id`, so each effort level belongs to a model.
+- `prompt.human_id` references `human.human_id`, so saved prompts belong to humans.
+- `prompt_version.prompt_id` references `prompt.prompt_id`, so every prompt version belongs to a prompt.
+- `conversation.human_id` references `human.human_id`, so conversations belong to humans.
+- `message.conversation_id` references `conversation.conversation_id`, so messages belong to conversations.
+- `response.message_id` references `message.message_id`. The unique constraint prevents more than one response from being linked to the same message.
+- `payment_method.human_id` references `human.human_id`, so payment methods belong to humans.
+- `payment.payment_method_id` references `payment_method.payment_method_id`, so payments are connected to payment methods.
 
 ## 5. Data Consistency and Constraints
 
-Database constraints help prevent invalid or inconsistent data from being stored.
+We used the Tables tab to test whether the constraints were still enforced when changes were made through Streamlit.
 
-Our application demonstrates how constraints affect database operations.
+The application screenshots show an unsuccessful insert with missing required information, followed by a successful insert. They also show that deleting a referenced human is rejected, while deleting an unreferenced record succeeds. Finally, the screenshots show a record before and after it was edited.
 
-For example:
-
-1. Attempting to insert a record without a required value can produce an error.
-2. Inserting a record with valid values can succeed.
-3. Attempting to delete a referenced human record can fail because of database constraints.
-4. Deleting an unreferenced record can succeed.
-5. Updating an existing record can change the stored information.
-
-These examples are demonstrated in the application's screenshots.
+These tests demonstrate that using the application does not bypass the constraints created in MySQL.
 
 ## 6. Sample Data
 
-The `db-build.sql` file contains sample records used to test the database and application.
+In Assignment 3, we created and populated the database using the relational schema. Our example records included humans, providers, models, prompts, conversations, messages, responses, and payments.
 
-The sample data includes humans, prompts, prompt versions, conversations, messages, and other records.
+We used these records to run queries and check how the tables were connected. The `db-build.sql` file is included in Assignment 6 so the database and its sample data can be loaded again.
 
-The examples cover different uses of an AI system, such as:
+## 7. Application Testing
 
-- SQL assignment help
-- Python programming
-- Lecture review
-- Budget planning
-- Marketing ideas
-- Database concepts
-- Java debugging
-- Exam preparation
+Our Streamlit application has three main tabs:
 
-These records allow the application to demonstrate queries and database operations using meaningful examples.
+- **Queries:** We can choose one of the SQL queries developed in previous assignments and run it to see the results.
+- **Tables:** We can view table records and add, edit, or delete rows.
+- **Procedures:** We can run the three procedures developed in Assignment 5.
 
-## 7. Testing and Verification
-
-The application demonstration includes screenshots showing the following operations:
-
-| Test | Expected Behaviour |
-|---|---|
-| Display table records | Records appear in the application |
-| Execute a SQL query | Query results are displayed |
-| Insert a valid record | Record is added successfully |
-| Insert an invalid record | Database rejects the operation |
-| Update a record | Stored values are changed |
-| Delete an unreferenced record | Record is deleted |
-| Delete a referenced record | Database prevents invalid deletion |
-| Execute a stored procedure | Procedure results are displayed |
-
-The screenshots in `Assignment 6 - Application Demonstration & Documentation.md` provide evidence of these operations.
+The screenshots in `Assignment 6 - Application Demonstration & Documentation.md` show the application running queries and procedures, displaying tables, and handling valid and invalid changes to records.
 
 ## 8. Conclusion
 
-The AI Prompt & Model Management System connects a Streamlit application to a MySQL database and supports CRUD operations, SQL queries, and stored procedures.
+We began by creating the ER/EER diagram, developing the relational schema, and adding sample data. In later assignments, we worked on normalization, SQL queries, views, functions, and procedures.
 
-The database uses relationships and constraints to help maintain data consistency. The application demonstrations show that valid operations can succeed while invalid operations may be rejected.
+For Assignment 6, we connected the MySQL database to a Streamlit application. We can now run queries, view tables, insert or change records, delete records, and execute procedures through the interface. The screenshots also show what happens when a database constraint is violated.
 
-The database design is based on the previous assignments, with the final schema requiring verification against the normalization requirements.
-
----
 
