@@ -6,14 +6,15 @@
 
 This file documents the SQL queries in `gui/queries.py` and the views selected by `gui/views.py`. The SQL below is copied from the application, not rewritten.
 
+
 ## Notation
 
-- `π` = projection; `σ` = selection; `⋈` = inner join; `⟕` = left outer join; `γ` = grouping/aggregation.
-- `⋉` = semijoin; `⋉̸` = antijoin; `−` = set difference; `⊎` = bag union (`UNION ALL`).
-- `ω` = window operation. `MAX`, `AVG`, `COUNT`, `SUM`, `ROUND`, `COALESCE`, functions, and `ω` are **extended** relational algebra, because basic RA cannot express these SQL features.
-- Relation aliases and output-column renames follow the SQL. For readability, join predicates are sometimes abbreviated as `⋈` where the matching foreign keys are clear from the SQL immediately above.
-- SQL `ORDER BY` is stated in each explanation because basic RA does not guarantee row ordering. SQL `NULL` behaviour and bag semantics must be retained when executing the SQL.
-- The optimized expressions are **conceptual** improvements, not measured execution-plan results.
+- π = projection; σ = selection; ⋈ = inner join; ⟕ = left outer join; γ = grouping/aggregation.
+- ⋉ = semijoin; ⋉̸ = antijoin; − = set difference; ⊎ = bag union (UNION ALL).
+- ω = window operation. MAX, AVG, COUNT, SUM, ROUND, COALESCE, functions, and ω belong to extended relational algebra since basic RA cannot represent them.
+- Relation aliases and column name renaming are used in accordance with the SQL. To simplify the notation, in some cases, join conditions can be denoted as ⋈ assuming that foreign keys are evident from the above SQL code.
+- SQL ORDER BY clauses are discussed in the explanations since basic RA does not impose any order on rows. The NULL handling and bag semantics of the SQL must be preserved while running the SQL.
+- The optimizations do not refer to any measurable performance improvement of the execution plan.
 
 ---
 
